@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="terracotta">
+  <title>彬烏倫美食圖鑑｜Pyin Oo Lwin 五大區域互動式尋味指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta style) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-white: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --btn-secondary-border: #c4b29e;
+      --brass-light: #d8c3b0;
+      --brass-mid: #b5893e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --warning: #9a6016;
+      --warning-container: #f5e6cc;
+      --focus: #b84a24;
+      --focus-ring-shadow: 0 0 0 3px rgb(184 74 36 / 0.25);
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Illustration tokens */
+      --illust-sky: #f4e6d4;
+      --illust-berry: #bd3737;
+      --illust-berry-light: #e57373;
+      --illust-gold: #c9973e;
+      --illust-broth: #d99b43;
+      --illust-leaf: #2e6b4e;
+      --illust-leaf-soft: #7ba890;
+      --illust-water: #2c7a7b;
+      --illust-water-light: #a8d8d6;
+      --illust-coffee: #4a2e20;
+      --illust-cream: #fdf8f0;
+      --illust-brick: #a84832;
+      --illust-stone: #8c7b6b;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Cormorant Garamond', serif;
+      --font-display-latin: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, var(--brass-light), var(--brass-mid), var(--brass-light));
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring-shadow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      padding-block: var(--space-lg) var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+    }
+    .weather-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-family: var(--font-display-latin);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--primary);
+      padding-inline: var(--space-xs);
+    }
+    .hero-lede {
+      max-width: 66ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+    }
+
+    /* Brass Diamond Ornamental Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-xs);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* 4 Riad Arch KPI Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-display-latin);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+    .arch-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .arch-action-link {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      margin-inline: auto;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .arch-action-link:hover {
+      background: var(--surface-container);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    /* Spatial Map & Zone Briefing Panel */
+    .atlas-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: var(--warm-hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .map-panel {
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 360px;
+      box-shadow: var(--soft-shadow);
+    }
+    .map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .map-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .map-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .svg-map-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+    .svg-map-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      display: block;
+    }
+    .map-zone-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .map-zone-node:hover,
+    .map-zone-node:focus-visible {
+      transform: scale(1.06);
+      outline: none;
+    }
+    .map-zone-node .node-ring {
+      transition: stroke-width var(--dur-micro) var(--ease-out), fill var(--dur-micro) var(--ease-out);
+    }
+
+    .zone-briefing-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .zone-brief-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .zone-brief-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .zone-brief-title {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .zone-brief-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .zone-meta-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+      font-size: 0.875rem;
+    }
+    .zone-meta-item {
+      display: flex;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .zone-meta-label {
+      font-weight: 700;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Almanac Seasonal & Dining Rhythm Strip */
+    .rhythm-strip {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .rhythm-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .rhythm-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rhythm-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .rhythm-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .month-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .month-cell {
+      font-size: 0.75rem;
+      font-weight: 700;
+      min-width: 34px;
+      height: 28px;
+      padding-inline: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .month-cell.is-prep {
+      background: var(--warning-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+    }
+    .month-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .month-cell.is-flower {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .time-slot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Pill Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-secondary.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-emerald {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--emerald-border);
+    }
+    .btn-emerald:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald.is-saved {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0 12px;
+      font-size: 0.8125rem;
+    }
+
+    /* Filter Console */
+    .filter-console {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .zone-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      width: 100%;
+    }
+    .select-input {
+      padding-right: 34px;
+    }
+    .text-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring-shadow);
+    }
+    .quick-toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+    .toggle-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .results-status {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Adaptive Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .venue-wrapper {
+      container-type: inline-size;
+      display: flex;
+    }
+    .venue-card {
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .venue-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .venue-visual {
+      position: relative;
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+    }
+    .venue-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .venue-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .venue-visual:hover .venue-photo { transform: scale(1.035); }
+    .photo-credit {
+      position: absolute;
+      z-index: 2;
+      left: 10px;
+      bottom: 10px;
+      max-width: calc(100% - 150px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 3px 8px;
+      border-radius: var(--rounded-full);
+      background: rgb(38 27 21 / 0.72);
+      color: #fff;
+      font-size: 0.68rem;
+      line-height: 1.4;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+    }
+    .photo-credit:hover { background: rgb(38 27 21 / 0.9); text-decoration: underline; }
+    .visual-badge-float {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .visual-time-float {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 2px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .venue-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .venue-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .venue-name {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .venue-address {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 0;
+    }
+    .venue-dishes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-block: var(--space-xs);
+    }
+    .dish-tag {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 3px 9px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .dish-tag.is-veg {
+      border-color: var(--emerald-border);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .venue-tip-box {
+      background: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin-top: auto;
+    }
+    .venue-tip-title {
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin-right: 4px;
+    }
+    .venue-expanded-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .venue-expanded-panel[hidden] {
+      display: none;
+    }
+    .venue-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+    .venue-actions .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    @container (max-width: 320px) {
+      .venue-body { padding: var(--space-md); }
+      .venue-actions { flex-direction: column; }
+    }
+
+    /* Empty State */
+    .empty-state-box {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    /* My Food Trail Planner Section */
+    .planner-section {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .planner-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-white);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+    .planner-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .planner-table th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .planner-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    .planner-table tr:last-child td {
+      border-bottom: none;
+    }
+    .planner-note-input {
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      min-width: 180px;
+      width: 100%;
+    }
+    .planner-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--tertiary);
+      cursor: pointer;
+    }
+    .planner-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .inline-status-msg {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--positive);
+    }
+
+    /* Practical Notes & Footer */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tip-panel {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .tip-panel-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+    .tip-panel p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .source-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .arch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .atlas-band {
+        grid-template-columns: 1fr;
+      }
+      .controls-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls-row {
+        grid-template-columns: 1fr;
+      }
+      .planner-section {
+        padding: var(--space-md);
+      }
+      .atlas-band {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="hero-kicker-row">
+        <span class="kicker-text">PYIN OO LWIN CULINARY ATLAS · 緬甸高地山城尋味指南</span>
+        <span class="weather-pill">
+          <i data-lucide="cloud-sun" aria-hidden="true" width="16" height="16"></i>
+          12 月山城氣候：晴朗 14–26℃ · 草莓盛產季
+        </span>
+      </div>
+      <h1 class="hero-title">彬烏倫<em>Pyin Oo Lwin</em>五大區域美食與產地餐桌圖鑑</h1>
+      <p class="hero-lede">
+        坐落於海拔 1,070 公尺的緬甸避暑花城，舊稱眉謬（Maymyo）。涼爽氣候與多元移民交織出獨特飲食風貌——從晨間早市的滾燙撣邦米線與 1950 年代殖民烘焙茶室、印度香料咖哩，到湖畔三層樓景觀披薩、牧場鮮奶草莓與 386 英畝高山咖啡莊園，按圖索驥探索 23 處必訪餐桌與市集。
+      </p>
+      <div class="ornament-rule">◆ 五大地理板塊 · 山城風土滋味 ◆</div>
+
+      <!-- 4 Riad Arch Summary Cards -->
+      <section class="arch-grid" aria-label="彬烏倫美食圖鑑概覽">
+        <div class="arch-card">
+          <span class="arch-label">地理與主題分區</span>
+          <span class="arch-value">5 區</span>
+          <span class="arch-caption">鐘樓 · 鐵道 · 植物園 · 莊園 · 瀑布</span>
+        </div>
+        <div class="arch-card is-featured">
+          <span class="arch-label">目前符合店家／據點</span>
+          <span class="arch-value" id="kpi-visible-count">23</span>
+          <span class="arch-caption">涵蓋正餐、咖啡、甜品與早夜市</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">在地銅板至莊園價位</span>
+          <span class="arch-value">500+</span>
+          <span class="arch-caption">緬元 MMK（早市麵 500–1,000 緬元）</span>
+        </div>
+        <div class="arch-card">
+          <span class="arch-label">我的尋味清單</span>
+          <span class="arch-value" id="kpi-saved-count">0</span>
+          <button type="button" class="arch-action-link" onclick="scrollToPlanner()">
+            前往規劃行程
+            <i data-lucide="arrow-down" aria-hidden="true" width="14" height="14"></i>
+          </button>
+        </div>
+      </section>
+    </header>
+
+    <!-- Section 1: Interactive 5-Zone Vector Map & Zone Briefing -->
+    <section aria-labelledby="map-section-title">
+      <div class="section-head">
+        <div>
+          <h2 id="map-section-title" class="section-title">五大美食區域空間導覽</h2>
+          <p class="section-sub">點擊地圖上的區域節點或右側簡報，即時切換該區的風土特色、交通建議與對應店家。</p>
+        </div>
+      </div>
+
+      <div class="atlas-band">
+        <div class="map-panel">
+          <div class="map-header">
+            <span class="map-title">
+              <i data-lucide="compass" aria-hidden="true" width="18" height="18"></i>
+              彬烏倫五區尋味相對位置圖（點擊節點篩選）
+            </span>
+            <span class="map-hint">沿曼德勒—腊戌公路與高地鐵道展開</span>
+          </div>
+          <div class="svg-map-wrap">
+            <svg viewBox="0 0 620 350" role="img" aria-label="彬烏倫五大美食區域互動位置示意圖">
+              <defs>
+                <pattern id="contour-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="var(--outline-variant)" />
+                </pattern>
+              </defs>
+              <!-- Topographic backdrop -->
+              <rect x="0" y="0" width="620" height="350" rx="10" fill="var(--background)" />
+              <rect x="0" y="0" width="620" height="350" rx="10" fill="url(#contour-dots)" opacity="0.65" />
+
+              <!-- Elevation contours -->
+              <path d="M 35 280 Q 150 220 290 255 T 585 215" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+              <path d="M 55 95 Q 200 140 350 85 T 575 110" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+              <!-- Mandalay - Lashio Highway -->
+              <path d="M 30 270 C 130 230 220 185 305 165 C 400 142 490 120 590 75" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" opacity="0.4" />
+              <text x="48" y="290" fill="var(--on-surface-variant)" font-size="11" font-weight="700">← 往曼德勒（40 km 迪多克瀑布）</text>
+              <text x="435" y="60" fill="var(--on-surface-variant)" font-size="11" font-weight="700">往腊戌／Wetwun →</text>
+
+              <!-- Railway line toward Goteik Viaduct -->
+              <path d="M 195 315 L 255 155 L 330 65 L 430 30" fill="none" stroke="var(--outline)" stroke-width="2.5" stroke-dasharray="7 4" />
+              <text x="335" y="42" fill="var(--tertiary)" font-size="11" font-weight="700">鐵道往谷特高架橋・昔卜</text>
+
+              <!-- Lake Kandawgyi shape -->
+              <path d="M 245 268 C 270 250 325 256 335 280 C 342 302 292 316 260 305 C 235 296 232 280 245 268 Z" fill="var(--illust-water-light)" stroke="var(--illust-water)" stroke-width="1.5" />
+
+              <!-- Connecting guide lines -->
+              <line x1="275" y1="168" x2="298" y2="112" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line x1="275" y1="168" x2="288" y2="262" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line x1="275" y1="168" x2="458" y2="132" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line x1="275" y1="168" x2="115" y2="218" stroke="var(--outline-variant)" stroke-width="1.5" />
+
+              <!-- Node 1: Downtown & Purcell Tower -->
+              <g class="map-zone-node" id="map-node-downtown" tabindex="0" role="button" aria-label="篩選區域 1：市中心與普賽爾鐘樓區" onclick="selectZone('downtown')" onkeydown="handleMapKey(event, 'downtown')">
+                <circle class="node-ring" cx="275" cy="168" r="28" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5" />
+                <text x="275" y="164" text-anchor="middle" fill="var(--on-primary-container)" font-size="11" font-weight="700">1. 鐘樓</text>
+                <text x="275" y="179" text-anchor="middle" fill="var(--primary)" font-size="10" font-weight="700">7 家</text>
+                <rect x="210" y="199" width="130" height="22" rx="11" fill="var(--surface-white)" stroke="var(--outline-variant)" />
+                <text x="275" y="214" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">市中心與普賽爾鐘樓</text>
+              </g>
+
+              <!-- Node 2: Railway Station -->
+              <g class="map-zone-node" id="map-node-railway" tabindex="0" role="button" aria-label="篩選區域 2：火車站與周邊街道區" onclick="selectZone('railway')" onkeydown="handleMapKey(event, 'railway')">
+                <circle class="node-ring" cx="308" cy="100" r="24" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="308" y="96" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">2. 車站</text>
+                <text x="308" y="111" text-anchor="middle" fill="var(--secondary)" font-size="10" font-weight="700">5 家</text>
+                <rect x="336" y="88" width="128" height="22" rx="11" fill="var(--surface-white)" stroke="var(--outline-variant)" />
+                <text x="400" y="103" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">火車站與周邊街道</text>
+              </g>
+
+              <!-- Node 3: Kandawgyi Gardens & Lakeside -->
+              <g class="map-zone-node" id="map-node-kandawgyi" tabindex="0" role="button" aria-label="篩選區域 3：南區坎道基植物園與湖畔區" onclick="selectZone('kandawgyi')" onkeydown="handleMapKey(event, 'kandawgyi')">
+                <circle class="node-ring" cx="288" cy="272" r="25" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2" />
+                <text x="288" y="268" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="11" font-weight="700">3. 植物園</text>
+                <text x="288" y="283" text-anchor="middle" fill="var(--tertiary)" font-size="10" font-weight="700">5 家</text>
+                <rect x="206" y="302" width="164" height="22" rx="11" fill="var(--surface-white)" stroke="var(--outline-variant)" />
+                <text x="288" y="317" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">南區坎道基植物園與湖畔</text>
+              </g>
+
+              <!-- Node 4: Suburban Farms & Coffee Estates -->
+              <g class="map-zone-node" id="map-node-farms" tabindex="0" role="button" aria-label="篩選區域 4：郊區農場與咖啡莊園區" onclick="selectZone('farms')" onkeydown="handleMapKey(event, 'farms')">
+                <circle class="node-ring" cx="478" cy="148" r="25" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="478" y="144" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">4. 莊園</text>
+                <text x="478" y="159" text-anchor="middle" fill="var(--secondary)" font-size="10" font-weight="700">3 家</text>
+                <rect x="404" y="178" width="150" height="22" rx="11" fill="var(--surface-white)" stroke="var(--outline-variant)" />
+                <text x="479" y="193" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">郊區農場與咖啡莊園</text>
+              </g>
+
+              <!-- Node 5: Waterfalls & Cave Landmarks -->
+              <g class="map-zone-node" id="map-node-nature" tabindex="0" role="button" aria-label="篩選區域 5：近郊瀑布與洞窟景點區" onclick="selectZone('nature')" onkeydown="handleMapKey(event, 'nature')">
+                <circle class="node-ring" cx="115" cy="218" r="25" fill="var(--surface-container-low)" stroke="var(--illust-water)" stroke-width="2" />
+                <text x="115" y="214" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">5. 瀑布</text>
+                <text x="115" y="229" text-anchor="middle" fill="var(--illust-water)" font-size="10" font-weight="700">3 處</text>
+                <rect x="34" y="248" width="162" height="22" rx="11" fill="var(--surface-white)" stroke="var(--outline-variant)" />
+                <text x="115" y="263" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">近郊瀑布與洞窟景點</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="zone-briefing-col">
+          <div class="zone-brief-card" id="zone-brief-card">
+            <div class="zone-brief-top">
+              <span class="badge-emerald" id="zone-brief-badge">全部五大區域總覽</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="zone-reset-btn" onclick="selectZone('all')">顯示全部 23 處</button>
+            </div>
+            <h3 class="zone-brief-title" id="zone-brief-title">彬烏倫全方位山城尋味網</h3>
+            <p class="zone-brief-desc" id="zone-brief-desc">
+              受英國殖民歷史、鄰近撣邦與曼德勒文化，以及印度、尼泊爾與華人移民交融影響，彬烏倫擁有全緬甸獨一無二的涼爽農產與多國風味餐桌。點選任一區域即可鎖定該區餐廳、街市與順遊亮點。
+            </p>
+            <div class="zone-meta-list" id="zone-meta-list">
+              <div class="zone-meta-item">
+                <span class="zone-meta-label">必吃代表：</span>
+                <span>撣邦米線、新鮮草莓與乳品、高山布濾咖啡、茶葉沙拉、印度咖哩</span>
+              </div>
+              <div class="zone-meta-item">
+                <span class="zone-meta-label">交通漫遊：</span>
+                <span>鎮內可搭 17 世紀灰姑娘造型馬車或步行；郊區建議包車、摩托計程車或嘟嘟車</span>
+              </div>
+              <div class="zone-meta-item">
+                <span class="zone-meta-label">順遊地標：</span>
+                <span>普賽爾鐘樓、全聖教堂、總督府、國家坎道基植物園、法達拉觀景塔</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Almanac Seasonality & Daily Dining Rhythm -->
+    <section class="rhythm-strip" aria-label="季節物產與每日尋味時段">
+      <div class="rhythm-row">
+        <div class="rhythm-label-group">
+          <span class="rhythm-title">高原物產與節慶年曆（11–2 月為草莓盛產＆最佳旅遊季）</span>
+          <span class="rhythm-sub">暖橙：9–10月栽種／3–5月採收尾聲 ｜ 赭紅：11–2月草莓盛產巔峰 ｜ 翠綠：12/16–31 坎道基花卉節</span>
+        </div>
+        <div class="month-cells" aria-label="十二個月產季分布">
+          <span class="month-cell is-peak" title="1月：草莓鮮果盛產、涼爽旅遊季">1月</span>
+          <span class="month-cell is-peak" title="2月：草莓鮮果盛產、涼爽旅遊季">2月</span>
+          <span class="month-cell is-prep" title="3月：鮮果採收期">3月</span>
+          <span class="month-cell is-prep" title="4月：鮮果採收期">4月</span>
+          <span class="month-cell is-prep" title="5月：採收尾聲，轉果醬果酒">5月</span>
+          <span class="month-cell">6月</span>
+          <span class="month-cell">7月</span>
+          <span class="month-cell">8月</span>
+          <span class="month-cell is-prep" title="9月：草莓栽種期">9月</span>
+          <span class="month-cell is-prep" title="10月：草莓栽種＆涼季開始">10月</span>
+          <span class="month-cell is-peak" title="11月：草莓盛產季展開">11月</span>
+          <span class="month-cell is-flower" title="12月：12/16–31 植物園花卉節＋草莓盛產">12月</span>
+        </div>
+      </div>
+      <div class="rhythm-row">
+        <div class="rhythm-label-group">
+          <span class="rhythm-title">依用餐時段快速尋味</span>
+          <span class="rhythm-sub">點選時段篩選當下最適合造訪的市集、茶室或餐廳</span>
+        </div>
+        <div class="time-slot-pills" id="time-slot-pills">
+          <button type="button" class="btn btn-secondary btn-sm is-active" data-time="all" onclick="setTimeFilter('all')">全時段</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-time="morning" onclick="setTimeFilter('morning')">06:00–10:00 早市麵食＆烘焙</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-time="lunch" onclick="setTimeFilter('lunch')">11:00–14:00 午間咖哩＆莊園</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-time="afternoon" onclick="setTimeFilter('afternoon')">14:00–17:00 草莓甜點＆咖啡</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-time="evening" onclick="setTimeFilter('evening')">17:00+ 湖景晚餐＆夜市燒烤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Filter Console & Venue Explorer -->
+    <section aria-labelledby="explorer-section-title">
+      <div class="section-head">
+        <div>
+          <h2 id="explorer-section-title" class="section-title">彬烏倫五大區域美食總覽</h2>
+          <p class="section-sub">每間店家均附視覺插畫、招牌菜色、飲食標籤與實地貼士，支援即時搜尋與收藏規劃。</p>
+        </div>
+      </div>
+
+      <div class="filter-console">
+        <div class="zone-tabs-bar" role="tablist" aria-label="依五大區域切換">
+          <button type="button" class="btn btn-secondary btn-sm is-active" data-zone="all" onclick="selectZone('all')">全部區域 (23)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-zone="downtown" onclick="selectZone('downtown')">1. 市中心與普賽爾鐘樓 (7)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-zone="railway" onclick="selectZone('railway')">2. 火車站與周邊街道 (5)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-zone="kandawgyi" onclick="selectZone('kandawgyi')">3. 南區坎道基植物園與湖畔 (5)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-zone="farms" onclick="selectZone('farms')">4. 郊區農場與咖啡莊園 (3)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-zone="nature" onclick="selectZone('nature')">5. 近郊瀑布與洞窟景點 (3)</button>
+        </div>
+
+        <div class="controls-row">
+          <div class="field-group">
+            <label for="search-input" class="field-label">搜尋店名、餐點或關鍵字</label>
+            <input id="search-input" type="search" class="text-input" placeholder="例如：草莓、披薩、豆腐、茶葉沙拉、海賊王…" oninput="handleSearchInput(this.value)">
+          </div>
+
+          <div class="field-group">
+            <label for="theme-select" class="field-label">主題風味分類</label>
+            <select id="theme-select" class="select-input" onchange="setThemeFilter(this.value)">
+              <option value="all">全部主題風味</option>
+              <option value="burmese-shan">緬甸國菜與撣邦麵食</option>
+              <option value="coffee-bakery">高山咖啡與殖民烘焙</option>
+              <option value="indian-intl">印度香料與異國料理</option>
+              <option value="farm-lake">草莓牧場與湖景餐桌</option>
+              <option value="market-trail">街頭市集與景點補給</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="sort-select" class="field-label">排列方式</label>
+            <select id="sort-select" class="select-input" onchange="setSortMode(this.value)">
+              <option value="zone">依五大區域順序</option>
+              <option value="saved-first">已收藏店家優先</option>
+              <option value="veg-first">素食友善優先</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-secondary" onclick="resetAllFilters()">重設條件</button>
+        </div>
+
+        <div class="quick-toggles-row">
+          <div class="toggle-pills">
+            <button type="button" class="btn btn-secondary btn-sm" id="toggle-veg-btn" onclick="toggleQuickFilter('vegOnly')">
+              <i data-lucide="leaf" aria-hidden="true" width="15" height="15"></i>
+              僅看素食友善
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="toggle-scenic-btn" onclick="toggleQuickFilter('scenicOnly')">
+              <i data-lucide="sparkles" aria-hidden="true" width="15" height="15"></i>
+              景觀／莊園／特色店
+            </button>
+          </div>
+          <span class="results-status" id="results-status-text">顯示 23 家精選據點</span>
+        </div>
+      </div>
+
+      <!-- Cards Container -->
+      <div class="card-grid" id="venues-grid" style="margin-top: var(--space-lg);"></div>
+    </section>
+
+    <!-- Section 4: My Food Trail Planner (State Persistence via notebookAppApi) -->
+    <section class="planner-section" id="food-trail-planner" aria-labelledby="planner-title">
+      <div class="section-head" style="margin-bottom: 0;">
+        <div>
+          <h2 id="planner-title" class="section-title">我的彬烏倫美食尋味清單</h2>
+          <p class="section-sub">收藏想造訪的餐廳與市集、紀錄必點備忘或勾選已完成品嚐的站點；清單將自動保存並可匯出隨行文字檔。</p>
+        </div>
+        <div class="preset-row">
+          <span class="field-label">快速套用推薦路線：</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="applyPresetTrail('classic')">經典山城一日路線</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="applyPresetTrail('coffee-berry')">草莓與咖啡莊園漫旅</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="applyPresetTrail('veg')">素食友善文化尋味</button>
+        </div>
+      </div>
+
+      <div id="planner-content"></div>
+
+      <div class="planner-footer-bar">
+        <span class="inline-status-msg" id="planner-status-msg" aria-live="polite"></span>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary btn-sm" id="export-trail-btn" onclick="exportTrailTxt()">
+            <i data-lucide="download" aria-hidden="true" width="15" height="15"></i>
+            匯出尋味清單 (.txt)
+          </button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="clear-trail-btn" onclick="clearTrailHandler(this)">
+            清空清單
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Practical Highland Dining Tips -->
+    <section aria-labelledby="tips-title">
+      <div class="section-head">
+        <div>
+          <h2 id="tips-title" class="section-title">彬烏倫行前食旅與在地叮嚀</h2>
+          <p class="section-sub">出發探索山城街巷、瀑布與莊園前的實用備忘。</p>
+        </div>
+      </div>
+      <div class="tips-grid">
+        <article class="tip-panel">
+          <h3 class="tip-panel-title">現金與小額鈔票準備</h3>
+          <p>鎮上多數傳統茶室、早市麵攤與街邊小店僅收緬元（MMK）現金，不接受信用卡。且鄉村與市場常難以找開大面額外幣或紙鈔，建議隨身備妥 1,000 至 5,000 緬元的小額鈔票。</p>
+        </article>
+        <article class="tip-panel">
+          <h3 class="tip-panel-title">素食者點餐小確認</h3>
+          <p>彬烏倫擁有豐富的茶葉、番茄、薑絲等各類緬式蔬菜沙拉及印度素食餐館；但部分看似全素的湯麵或沙拉偶會使用魚露或雞湯調味，嚴格素食者建議點餐時先向店家確認。</p>
+        </article>
+        <article class="tip-panel">
+          <h3 class="tip-panel-title">早晚保暖與聖洞著裝</h3>
+          <p>山城 10 月至隔年 1 月最為涼爽（12 月夜間約 14–15℃），傍晚在 Union Cafe 戶外座看湖景需備外套。造訪佩欽妙洞穴等佛教聖地請遮掩肩膀與膝蓋，切勿穿短褲或拖鞋。</p>
+        </article>
+        <article class="tip-panel">
+          <h3 class="tip-panel-title">治安與即時旅遊資訊</h3>
+          <p>規劃前往彬烏倫、昔卜徒步或申請抹谷等地許可證前，務必先確認最新官方旅遊安全警示，並妥善安排交通接駁與當地持牌嚮導。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>資料來源彙整：Trip Moments 旅客實地體驗、TopOfHotel 彬烏倫美食指南、TravelSetu 眉謬市場與車站紀錄、12Go 飲食指南、Myanmar Digital News 草莓產報、Myanmar.com、騰訊新聞（緬甸農業局 Pway Taung 咖啡園資訊）及玬那卡咖啡產區風土紀實。</span>
+      <span>海拔 1,070m · 互動式飲食地理圖鑑</span>
+          <span>照片來源連結標示於各照片左下角；部分照片由外部網站提供，瀏覽時需連線。公開發布前請確認各照片的使用授權。</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const ZONES = {
+      all: {
+        id: `all`,
+        name: `全部五大區域總覽`,
+        badge: `5 大尋味版圖 · 23 處據點`,
+        title: `彬烏倫全方位山城尋味網`,
+        desc: `受英國殖民歷史、鄰近撣邦與曼德勒文化，以及印度、尼泊爾與華人移民交融影響，彬烏倫擁有全緬甸獨一無二的涼爽農產與多國風味餐桌。點選任一區域即可鎖定該區餐廳、街市與順遊亮點。`,
+        mustEat: `撣邦米線、新鮮草莓與乳品、高山布濾咖啡、茶葉沙拉、印度咖哩`,
+        transport: `鎮內可搭 17 世紀灰姑娘造型馬車或步行；郊區建議包車、摩托計程車或嘟嘟車`,
+        landmarks: `普賽爾鐘樓、全聖教堂、總督府、國家坎道基植物園、法達拉觀景塔`
+      },
+      downtown: {
+        id: `downtown`,
+        name: `1. 市中心與普賽爾鐘樓區`,
+        badge: `核心地標 · 7 家美食`,
+        title: `市中心與普賽爾鐘樓區：殖民茶室、市場與香料匯流`,
+        desc: `以地標普賽爾鐘樓為中心，方圓 200 公尺內林立 1950 年代起營業至今的殖民老烘焙坊與茶室；步行 5 分鐘即抵晨間市場，傍晚 17:00 鐘樓後方則搖身一變成為涼拌沙拉夜市，周邊更聚集全緬頂尖印度咖哩名店。`,
+        mustEat: `現烤奶油麵包配緬式奶茶、布濾黑咖啡、曼德勒咖哩、印度輪替咖哩、茶葉沙拉`,
+        transport: `步行即可串聯鐘樓、早市與夜市；亦可搭乘彬烏倫獨有的童話馬車漫遊全聖教堂與華人寺廟`,
+        landmarks: `普賽爾鐘樓（Purcell Tower）、全聖紅磚教堂、總督府（付費入園常附飲品小點）、日本村`
+      },
+      railway: {
+        id: `railway`,
+        name: `2. 火車站與周邊街道區`,
+        badge: `鐵道市井 · 5 家美食`,
+        title: `火車站與周邊街道區：候車街食、秘境豆腐與主題燒烤`,
+        desc: `前往昔卜（Hsipaw）與壯觀谷特高架橋的起點。火車站周邊聚集了為旅人與早起居民備餐的撣邦米線館、街頭涼拌攤與印度甜點舖；巷弄內更藏著緬甸名人都愛訪的十年手作豆腐店與海賊王主題日式燒烤店。`,
+        mustEat: `撣邦米線 Shan Kauk Swe、手作豆腐配秘製醬汁、辣味拌麵 Atho、椰奶凍飲 Shwe Yin Aye、自選串燒`,
+        transport: `從市中心步行或搭車數分鐘即達；搭晨間火車出發往昔卜時，車窗沿途還會有小販遞送鵪鶉蛋與水果`,
+        landmarks: `彬烏倫歷史火車站、通往谷特高架橋（Goteik Viaduct）與昔卜的鐵道線`
+      },
+      kandawgyi: {
+        id: `kandawgyi`,
+        name: `3. 南區坎道基植物園與湖畔區`,
+        badge: `森系湖景 · 5 家美食`,
+        title: `南區坎道基植物園與湖畔區：竹屋冰沙、湖景披薩與葡萄酒`,
+        desc: `位於城南約 1.5 公里的「阿爾卑斯」地帶，圍繞 1915 年仿英國邱園興建、佔地 177 公頃的國家坎道基植物園。白天在竹子咖啡館喝芒果冰沙，傍晚移步三層樓 Union Cafe 戶外座吹著涼風吃披薩賞湖景，或至 Woodlands 品嚐在地葡萄酒。`,
+        mustEat: `Union Cafe 中尺寸手烤披薩（約 10 美元）、竹子咖啡館芒果冰沙與糯米雜燴、在地葡萄酒`,
+        transport: `建議搭車或租用植物園內高爾夫球車（外國遊客入園費約 5–10 美元）；12/16–31 另有年度花卉節`,
+        landmarks: `國家坎道基植物園（蘭花園、蝴蝶館、鳥舍空中步道、泥林棧道、觀景鐘樓）`
+      },
+      farms: {
+        id: `farms`,
+        name: `4. 郊區農場與咖啡莊園區`,
+        badge: `產地餐桌 · 3 家莊園`,
+        title: `郊區農場與咖啡莊園區：現採草莓、牧場鮮乳與 386 英畝咖啡園`,
+        desc: `海拔 1,070 公尺以上的涼爽空氣與紅土坡地，孕育了全緬甸最甜香的高原草莓與具備國際 HACCP 認證的精品咖啡產區。無論是在十二月花園採果吃鮮奶甜點，或漫步免費開放的 Pway Taung 咖啡莊園百年榕樹下，都能體驗「從產地到杯子」的慢活。`,
+        mustEat: `現採草莓冰沙與鮮乳點心、有機田園沙拉、莊園單品黑咖啡（柑橘花香烏龍韻）、草莓果酒果醬`,
+        transport: `沿曼德勒—腊戌公路或 Forest Street 自駕／包車前往，可順遊親子恐龍公園（Dinosaur Garden）`,
+        landmarks: `Pway Taung 咖啡技術發展園（里程標 39 號附近，08:00–17:00 免費入園）、恐龍公園`
+      },
+      nature: {
+        id: `nature`,
+        name: `5. 近郊瀑布與洞窟景點區`,
+        badge: `秘境山林 · 3 處補給`,
+        title: `近郊瀑布與洞窟景點區：山徑便宜草莓、藍湖餐館與億年佛洞小吃`,
+        desc: `深入彬烏倫周邊的壯麗自然地景：下切 120 公尺的阿尼薩坎瀑布沿途，能向村民買到比市區早市更便宜的現採草莓；擁有 2.3 億年歷史的佩欽妙洞穴入口設有小吃茶水攤；而藍綠如寶石的迪多克瀑布旁則有貼心熱食餐館與更衣洗手間。`,
+        mustEat: `瀑布山徑村民現賣草莓、洞口傳統清涼茶飲小吃、迪多克瀑布竹棚午餐`,
+        transport: `從市區包車或搭摩托計程車約 20–45 分鐘（迪多克瀑布距曼德勒約 40 公里，可搭嘟嘟車前往）`,
+        landmarks: `阿尼薩坎瀑布（達陶江瀑布）、佩欽妙洞穴與三層瀑布、迪多克瀑布、法達拉觀景白塔`
+      }
+    };
+
+    const VENUES = [
+      // Zone 1: Downtown & Purcell Tower
+      {
+        id: `feel-downtown`,
+        zone: `downtown`,
+        zoneLabel: `市中心與鐘樓區`,
+        theme: `burmese-shan`,
+        themeLabel: `緬甸國菜與撣邦麵食`,
+        name: `Feel Myanmar Food（市中心分店）`,
+        location: `Nandar Road（近普賽爾鐘樓）`,
+        bestTime: `07:00–21:00（早午晚餐皆宜）`,
+        timeSlots: [`morning`, `lunch`, `evening`],
+        price: `約 2,000–5,000 緬元`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `mohinga-feast`,
+        dishes: [
+          { name: `魚湯米線 Mohinga`, veg: false },
+          { name: `傳統茶葉沙拉 Lahpet Thoke`, veg: true },
+          { name: `緬式家常自助配菜`, veg: true }
+        ],
+        tip: `全緬知名老字號分店，現場陳列多鍋熱騰騰傳統菜餚任選，環境整潔且菜色穩定，是初次體驗緬甸國菜最安心的入口。`,
+        detail: `Feel 是緬甸最具代表性的連鎖餐飲品牌之一，彬烏倫市中心分店就位在普賽爾鐘樓旁的 Nandar Road。除了全天供應的經典早餐魚湯米線 Mohinga，午餐與晚餐也能直接看菜點餐，搭配新鮮蔬菜與多種緬式涼拌沙拉。`,
+        nearby: `步行即達普賽爾鐘樓與眉謬晨間市場。`
+      },
+      {
+        id: `club-terrace`,
+        zone: `downtown`,
+        zoneLabel: `市中心與鐘樓區`,
+        theme: `indian-intl`,
+        themeLabel: `印度香料與異國料理`,
+        name: `The Club Terrace Food Lounge`,
+        location: `9 Club Road（鄰近高爾夫俱樂部）`,
+        bestTime: `11:00–21:30（午晚餐聚會）`,
+        timeSlots: [`lunch`, `evening`],
+        price: `中高價位（殖民優雅用餐）`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `colonial-terrace`,
+        photoUrl: `https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/b6/fd/ca/photo5jpg.jpg?h=-1&s=1&w=1200` ,
+        photoCredit: `照片來源：Tripadvisor 店家照片` ,
+        photoSource: `https://www.tripadvisor.com/Restaurant_Review-g580107-d2487662-Reviews-The_Club_Terrace_Food_Lounge-Pyin_Oo_Lwin_Maymyo_Mandalay_Region.html`,
+        dishes: [
+          { name: `緬式雞／豬肉咖哩套餐`, veg: false },
+          { name: `泰式與馬來風味咖哩`, veg: false },
+          { name: `茶葉沙拉與炸物拼盤`, veg: true }
+        ],
+        tip: `提供完整英文菜單，鄰近高爾夫俱樂部的林蔭環境比鎮上小店更顯靜謐優雅，適合安排一頓不趕時間的正式晚餐。`,
+        detail: `展現彬烏倫殖民歷史風華的代表餐廳，菜單橫跨緬式傳統咖哩套餐（附蔬菜湯、辣醬、醃菜與無限白飯）以及道地馬來與泰式料理，氛圍輕鬆有格調。`,
+        nearby: `鄰近彬烏倫高爾夫俱樂部與殖民時期別墅區。`
+      },
+      {
+        id: `aung-padamaya`,
+        zone: `downtown`,
+        zoneLabel: `市中心與鐘樓區`,
+        theme: `indian-intl`,
+        themeLabel: `印度香料與異國料理`,
+        name: `Aung Padamaya Restaurant`,
+        location: `Shan Market（撣族市場後方）`,
+        bestTime: `11:00–19:00（午晚餐）`,
+        timeSlots: [`lunch`, `evening`],
+        price: `平實在地價`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `indian-thali`,
+        dishes: [
+          { name: `每日無菜單輪替印度咖哩`, veg: false },
+          { name: `印度素食時蔬配菜`, veg: true },
+          { name: `豪邁現切香菜香料盤`, veg: true }
+        ],
+        tip: `這裡沒有固定菜單！每天依當日現煮輪替咖哩上桌，被當地居民公認為「不只彬烏倫、甚至全緬甸數一數二的印度餐廳」。`,
+        detail: `受惠於殖民時期定居彬烏倫的印度裔社群，小鎮擁有極高水準的印度餐館。Aung Padamaya 每日現燉多款香料咖哩並大量撒上新鮮香菜提味，深受在地老饕推崇。`,
+        nearby: `位於撣族市場後方，可順道逛逛周邊農產攤位。`
+      },
+      {
+        id: `the-taj`,
+        zone: `downtown`,
+        zoneLabel: `市中心與鐘樓區`,
+        theme: `indian-intl`,
+        themeLabel: `印度香料與異國料理`,
+        name: `The Taj`,
+        location: `16 / 80-81 Mandalay-Lashio Road`,
+        bestTime: `11:00–21:00（午晚餐）`,
+        timeSlots: [`lunch`, `evening`],
+        price: `平實中等`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `naan-curry`,
+        dishes: [
+          { name: `炸麵餅配馬鈴薯咖哩 Aloo Poori`, veg: true },
+          { name: `現烤印度烤餅 Naan Breads`, veg: true },
+          { name: `傳統印度葷素咖哩`, veg: false }
+        ],
+        tip: `Aloo Poori（香酥膨脹炸麵餅搭配溫熱馬鈴薯咖哩）是店內人氣素食王牌，口感層次分明。`,
+        detail: `位於曼德勒—腊戌主幹道上的經典印度餐廳，兼顧素食與肉類咖哩選項，現烤 Naan 餅與炸麵餅充滿濃郁印度香料與麥香。`,
+        nearby: `位於市區主幹道，搭乘馬車或步行皆易抵達。`
+      },
+      {
+        id: `krishna`,
+        zone: `downtown`,
+        zoneLabel: `市中心與鐘樓區`,
+        theme: `indian-intl`,
+        themeLabel: `印度香料與異國料理`,
+        name: `Krishna Restaurant`,
+        location: `Grace Hotel II 旁`,
+        bestTime: `11:00–20:30（午晚餐與午茶）`,
+        timeSlots: [`lunch`, `afternoon`, `evening`],
+        price: `平實親民`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `lassi-chapati`,
+        photoUrl: `https://dynamic-media-cdn.tripadvisor.com/media/photo-o/09/d0/a9/a0/krishna.jpg?h=500&s=1&w=900` ,
+        photoCredit: `照片來源：Tripadvisor 店家頁面` ,
+        photoSource: `https://en.tripadvisor.com.hk/Restaurant_Review-g580107-d3909052-Reviews-Krishna-Pyin_Oo_Lwin_Maymyo_Mandalay_Region.html`,
+        dishes: [
+          { name: `香料扁豆咖哩 Lentil Curries`, veg: true },
+          { name: `印度薄餅 Chapatis`, veg: true },
+          { name: `優格冰飲 Lassi`, veg: true }
+        ],
+        tip: `溫潤順口的扁豆咖哩搭配現烙 Chapati 十分有飽足感，別忘了點一杯冰涼優格飲 Lassi 解膩。`,
+        detail: `素食旅人在市中心尋找平價飽餐的安心好選擇，經典南亞家庭風味加上清爽乳香飲品，走過一段路後來此歇腳剛剛好。`,
+        nearby: `鄰近鎮中心旅館聚落與鐘樓商圈。`
+      },
+      {
+        id: `purcell-tea-bakery`,
+        zone: `downtown`,
+        zoneLabel: `市中心與鐘樓區`,
+        theme: `coffee-bakery`,
+        themeLabel: `高山咖啡與殖民烘焙`,
+        name: `普賽爾鐘樓殖民老烘焙坊與茶室群（含 Golden Tea Shop）`,
+        location: `普賽爾鐘樓方圓 200 公尺內`,
+        bestTime: `07:00–10:00（麵包最溫熱）、15:00–17:00`,
+        timeSlots: [`morning`, `afternoon`],
+        price: `銅板平價`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `purcell-bakery`,
+        dishes: [
+          { name: `現烤麵包佐奶油／果醬／水煮蛋`, veg: true },
+          { name: `傳統布濾高山黑咖啡`, veg: true },
+          { name: `緬式濃奶茶（可調不甜）`, veg: true },
+          { name: `印度薄餅配豆咖哩`, veg: true }
+        ],
+        tip: `部分茶室自 1950 年代營業至今、木桌椅幾乎未變！請在早上 8 點前抵達才搶得到溫熱出爐麵包；點奶茶若怕太甜可說「Not sweet」，多數茶室還會免費附上炸豆或緬式小點。`,
+        detail: `殖民時期留下的烘焙與茶室文化是彬烏倫獨有風景。與義式濃縮不同，當地老店習慣用傳統「濾布袋」手沖高山黑咖啡，醇厚帶炭香；看著晨霧散去配上一份奶油吐司，是體驗眉謬慢時光的最佳方式。`,
+        nearby: `走出店門即是普賽爾鐘樓，可順道搭乘灰姑娘造型馬車前往全聖紅磚教堂與華人寺廟。`
+      },
+      {
+        id: `maymyo-markets`,
+        zone: `downtown`,
+        zoneLabel: `市中心與鐘樓區`,
+        theme: `market-trail`,
+        themeLabel: `街頭市集與景點補給`,
+        name: `眉謬晨間市場＆鐘樓後方夜市（含華人寺廟素食＆Krispy）`,
+        location: `市中心早市（距鐘樓步行 5 分）／鐘樓後方夜市（17:00 起）`,
+        bestTime: `早市 06:00–09:00 / 午餐咖哩 11:00–13:00 / 夜市 17:00+`,
+        timeSlots: [`morning`, `lunch`, `evening`],
+        price: `500–3,000 緬元（素食自助餐 15,000 緬元）`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `morning-market`,
+        dishes: [
+          { name: `撣邦米線（500–1,000 緬元）`, veg: false },
+          { name: `曼德勒咖哩套餐（2,000–3,000 緬元）`, veg: false },
+          { name: `茶葉／番茄／薑絲／炸三角餃沙拉`, veg: true },
+          { name: `黃豌豆豆腐麵與糯米甜食`, veg: true },
+          { name: `新鮮草莓、果醬與草莓酒`, veg: true }
+        ],
+        tip: `早市 6–9 點最好買，撣邦米線 9 點後常售罄；選曼德勒咖哩可看門前擺滿一排大鍋的店家（怕太油可請廚房少油）。另可至舊甘達格萊克旁華人寺廟吃 15,000 緬元素食自助餐（推薦素三角餃）或 Krispy 吃素披薩。`,
+        detail: `這裡是彬烏倫最具生命力的飲食縮影：清晨買現採草莓、果醬與高山咖啡豆（價格比曼德勒便宜許多）；中午品嚐薑黃蒜油香氣為主的曼德勒咖哩；傍晚 5 點鐘樓後方夜市開市後，更能一次點齊番茄、高麗菜、檸檬與茶葉沙拉。`,
+        nearby: `可順遊總督府（Aurum Palace 內，付費入園常附免費飲品與小點心）或舊甘達格萊克飯店大樓。`
+      },
+
+      // Zone 2: Railway Station & Surrounding Streets
+      {
+        id: `station-vendors`,
+        zone: `railway`,
+        zoneLabel: `火車站與周邊街道區`,
+        theme: `market-trail`,
+        themeLabel: `街頭市集與景點補給`,
+        name: `彬烏倫火車站周邊食攤群`,
+        location: `Pyin Oo Lwin Railway Station 周邊街道`,
+        bestTime: `06:30–09:00（配合早班列車）／傍晚`,
+        timeSlots: [`morning`, `evening`],
+        price: `500–2,000 緬元`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `railway-street`,
+        dishes: [
+          { name: `緬式辣味拌麵 Atho`, veg: true },
+          { name: `茶葉炒飯 Tea Leaf Fried Rice`, veg: true },
+          { name: `鷹嘴豆豆腐沙拉 Myanmar Tofu Salad`, veg: true },
+          { name: `椰奶西米凍飲 Shwe Yin Aye`, veg: true },
+          { name: `香料烤雞與魚湯米線`, veg: false }
+        ],
+        tip: `等候火車出發前最接地氣的街頭滋味！嚴格素食者請先向攤販確認醬汁與高湯是否含有魚露或雞湯。`,
+        detail: `歷史悠久的火車站融合了撣、緬與印度社群的日常小吃。從熱氣騰騰的茶葉炒飯、香辣開胃的 Atho 拌麵，到加入瓊脂凍、糯米與冰涼椰奶的 Shwe Yin Aye 甜湯應有盡有，搭往谷特高架橋與昔卜的木製車廂途中，窗外還會遞進鵪鶉蛋與新鮮水果。`,
+        nearby: `火車站月台本身即為殖民鐵道地標，適合拍攝復古火車進站風景。`
+      },
+      {
+        id: `homemade-tofu`,
+        zone: `railway`,
+        zoneLabel: `火車站與周邊街道區`,
+        theme: `burmese-shan`,
+        themeLabel: `緬甸國菜與撣邦麵食`,
+        name: `在地十年手作豆腐秘境老店`,
+        location: `彬烏倫鎮區街道（家族近十年愛店）`,
+        bestTime: `上午至午後`,
+        timeSlots: [`morning`, `lunch`, `afternoon`],
+        price: `銅板平價`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `shan-tofu`,
+        dishes: [
+          { name: `獨家自製手作豆腐配秘製醬汁`, veg: true },
+          { name: `在地傳統麵條`, veg: false },
+          { name: `滷／拌雞爪`, veg: false }
+        ],
+        tip: `連緬甸名人都熱愛造訪的隱藏小店！店裡常有可愛的流浪貓狗穿梭徘徊，旅客大讚：「這簡直是我吃過的最棒的豆腐！」`,
+        detail: `與一般黃豆豆腐不同，撣邦風味常以黃豌豆粉手工熬製出綿密滑嫩的口感，這家深耕十年的小店更憑藉獨門自製醬汁成為無數家族與名人的口袋名單。`,
+        nearby: `可串聯鎮區街道漫步與火車站周邊採買。`
+      },
+      {
+        id: `snow-land`,
+        zone: `railway`,
+        zoneLabel: `火車站與周邊街道區`,
+        theme: `burmese-shan`,
+        themeLabel: `緬甸國菜與撣邦麵食`,
+        name: `Snow Land（雪地撣邦麵館）`,
+        location: `10 Flower Road, Pyin Oo Lwin`,
+        bestTime: `06:30–14:00（早午餐時段）`,
+        timeSlots: [`morning`, `lunch`],
+        price: `1,000–2,500 緬元`,
+        vegFriendly: false,
+        scenic: false,
+        visual: `shan-noodle`,
+        dishes: [
+          { name: `撣邦雞肉／豬肉米線 Shan Kauk Swe`, veg: false },
+          { name: `蒜油花生乾拌撣邦米線`, veg: false }
+        ],
+        tip: `行家推薦點「乾拌（Dry）」版本，用蒜油與碎花生拌勻比湯麵更香濃！桌上通常備有辣油與新鮮萊姆可自行提味。`,
+        detail: `鄰近撣邦的地理優勢讓彬烏倫的撣邦麵格外道地。Snow Land 以清爽不死鹹的雞骨香草湯頭與軟嫩米線搭配碎雞肉、熟芝麻與青蔥著稱。`,
+        nearby: `位於 Flower Road，安靜好找且距離車站街道不遠。`
+      },
+      {
+        id: `onepiece-bbq`,
+        zone: `railway`,
+        zoneLabel: `火車站與周邊街道區`,
+        theme: `indian-intl`,
+        themeLabel: `印度香料與異國料理`,
+        name: `海賊王主題日式燒烤店`,
+        location: `彬烏倫鎮區街道`,
+        bestTime: `17:00–22:00（晚餐與宵夜）`,
+        timeSlots: [`evening`],
+        price: `平實中等`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `onepiece-bbq`,
+        dishes: [
+          { name: `自選串燒現烤 BBQ（肉類＆蔬菜）`, veg: false },
+          { name: `日式氛圍烤串組合`, veg: true }
+        ],
+        tip: `依喜好自選串燒由店員代烤，氣氛超級熱鬧！實測小提醒：這家店的炒飯不推薦，專心點燒烤串就對了！店裡還有兩隻友善狗狗（含一隻黃金獵犬）與貓咪等你來摸摸。`,
+        detail: `整間店充滿日本《海賊王》漫畫海報與日式居酒屋氣息，對於喜愛寵物、動漫與宵夜炭火串燒的旅人而言，是彬烏倫夜色裡最意想不到的暖心驚喜。`,
+        nearby: `鎮區晚間聚餐首選，餐後散步回旅宿十分輕鬆。`
+      },
+      {
+        id: `golden-triangle-sweets`,
+        zone: `railway`,
+        zoneLabel: `火車站與周邊街道區`,
+        theme: `coffee-bakery`,
+        themeLabel: `高山咖啡與殖民烘焙`,
+        name: `Golden Triangle Cafe ＆ 鎮區印度甜點鋪／Unique Myanmar`,
+        location: `No.10 Bagan Road 及周邊街道`,
+        bestTime: `10:00–17:30（午間至下午茶）`,
+        timeSlots: [`lunch`, `afternoon`],
+        price: `平實親民`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `indian-sweets`,
+        dishes: [
+          { name: `手工香料印度甜點（搭紅茶或咖啡）`, veg: true },
+          { name: `Golden Triangle 咖啡與素食輕食`, veg: true },
+          { name: `Unique Myanmar 傳統家常緬菜`, veg: false }
+        ],
+        tip: `印度甜點店將芳香香料融入奶香糖果中，甜而不膩，配上一杯熱紅茶或黑咖啡就是極高 CP 值的山城下午茶。`,
+        detail: `匯集鎮區街道裡的複合味覺選擇：Golden Triangle Cafe 適合想靜心喝杯咖啡配輕食的旅人；想吃正宗家常緬式配方則可選 Unique Myanmar；而傳統印度甜點舖更是彬烏倫不容錯過的甜蜜角落。`,
+        nearby: `鄰近 Bagan Road 與鎮區主要商業街道。`
+      },
+
+      // Zone 3: Kandawgyi Botanical Gardens & Lakeside
+      {
+        id: `union-cafe`,
+        zone: `kandawgyi`,
+        zoneLabel: `南區植物園與湖畔區`,
+        theme: `farm-lake`,
+        themeLabel: `草莓牧場與湖景餐桌`,
+        name: `Union Cafe Pyin Oo Lwin（三層樓湖景咖啡館）`,
+        location: `南區湖畔景觀地段`,
+        bestTime: `15:00–21:00（傍晚看湖景最迷人）`,
+        timeSlots: [`afternoon`, `evening`],
+        price: `中型披薩約 10 美元（CP 值極高）`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `union-lakeview`,
+        dishes: [
+          { name: `配料超大方中型手工披薩（約 10 USD）`, veg: true },
+          { name: `義大利麵與西式簡餐`, veg: true },
+          { name: `緬甸在地特色料理`, veg: false }
+        ],
+        tip: `一樓吃義大利菜與緬菜、二樓逛彬烏倫特產選物店與書店、三樓則是夢幻宴會廳！傍晚山區氣溫轉涼時，坐在戶外露台邊吹風邊吃披薩是最完美享受。`,
+        detail: `造型極具設計感的三層樓湖景建築，坐擁令人驚豔的靜謐湖畔視野。實測旅客大讚他們的中型披薩只要約 10 美元卻配料滿滿，既好拍又好坐，是來彬烏倫不容錯過的一站。`,
+        nearby: `鄰近湖畔散步路徑與南區渡假飯店群。`
+      },
+      {
+        id: `bamboo-cafe`,
+        zone: `kandawgyi`,
+        zoneLabel: `南區植物園與湖畔區`,
+        theme: `farm-lake`,
+        themeLabel: `草莓牧場與湖景餐桌`,
+        name: `國家大湖植物園 竹子咖啡館（Bamboo Cafe）`,
+        location: `國家坎道基植物園內（門票外國人約 5–10 美元）`,
+        bestTime: `08:00–17:30（配合植物園開放 08:00–18:00）`,
+        timeSlots: [`morning`, `lunch`, `afternoon`],
+        price: `平實親民`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `bamboo-cafe`,
+        photoUrl: `https://media-cdn.tripadvisor.com/media/photo-s/16/48/55/7a/vista-sala.jpg` ,
+        photoCredit: `照片來源：Tripadvisor 店家頁面` ,
+        photoSource: `https://www.tripadvisor.com.sg/Restaurant_Review-g580107-d15844777-Reviews-Bamboo_Cafe_Restaurant-Pyin_Oo_Lwin_Maymyo_Mandalay_Region.html`,
+        dishes: [
+          { name: `新鮮芒果冰沙 Mango Smoothie`, veg: true },
+          { name: `緬甸傳統糯米雜燴`, veg: true },
+          { name: `消暑茶飲與點心`, veg: true }
+        ],
+        tip: `植物園廣達 177 公頃（園內可租高爾夫球車代步），逛完蘭花園、蝴蝶館、鳥舍空中步道與鐘樓後，一定要在竹子咖啡館喝杯芒果冰沙歇腳！`,
+        detail: `藏身於 1915 年仿英國皇家邱園設計的國家植物園內，四周環繞黑白天鵝湖泊、300 多種本土蘭花與超過 25 種玫瑰。12 月 16 日至月底還會舉辦盛大花卉節。`,
+        nearby: `植物園內含化石館、木化石館、蝴蝶博物館、泥林棧道與可攀爬全景鐘樓。`
+      },
+      {
+        id: `woodlands-cafe`,
+        zone: `kandawgyi`,
+        zoneLabel: `南區植物園與湖畔區`,
+        theme: `coffee-bakery`,
+        themeLabel: `高山咖啡與殖民烘焙`,
+        name: `Woodlands Cafe`,
+        location: `彬烏倫南區（往植物園方向）`,
+        bestTime: `14:00–22:00（午後咖啡與晚間小酌）`,
+        timeSlots: [`afternoon`, `evening`],
+        price: `中等價位`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `woodlands-wine`,
+        dishes: [
+          { name: `彬烏倫在地葡萄釀製葡萄酒`, veg: true },
+          { name: `高山咖啡特調與鮮榨果汁`, veg: true },
+          { name: `冰啤酒與輕食`, veg: true }
+        ],
+        tip: `這裡擁有彬烏倫鎮上少見的穩定高速 Wi-Fi！除了莊園咖啡，也很推薦品嚐採用當地葡萄園栽種葡萄所釀造的特色葡萄酒。`,
+        detail: `環境清幽綠意盎然的南區咖啡酒館，結合緬甸高地兩大特色經濟作物——咖啡與葡萄，讓旅人從白天咖啡香一路微醺到涼爽的夜色裡。`,
+        nearby: `位於通往國家坎道基植物園的南區林蔭大道沿線。`
+      },
+      {
+        id: `feel-kandawgyi`,
+        zone: `kandawgyi`,
+        zoneLabel: `南區植物園與湖畔區`,
+        theme: `burmese-shan`,
+        themeLabel: `緬甸國菜與撣邦麵食`,
+        name: `Feel Restaurant（植物園分店）`,
+        location: `Mandalay-Lashio Road（近國家坎道基植物園）`,
+        bestTime: `11:00–20:30（遊園前後正餐）`,
+        timeSlots: [`lunch`, `evening`],
+        price: `約 2,500–6,000 緬元`,
+        vegFriendly: true,
+        scenic: false,
+        visual: `lahpet-thoke`,
+        dishes: [
+          { name: `傳統緬甸茶葉沙拉 Lahpet Thoke`, veg: true },
+          { name: `經典緬式咖哩與燉菜`, veg: false },
+          { name: `各式時蔬湯品`, veg: true }
+        ],
+        tip: `選用新鮮發酵茶葉（非罐裝）拌製，苦、酸、脆、香四味俱全！可請店家將配料分盤端上，依個人喜好比例現拌更美味。`,
+        detail: `距離植物園大門僅咫尺之遙，逛完花海與沼澤木棧道後，直接來這裡享用正宗緬甸料理與招牌茶葉沙拉最為省時便利。`,
+        nearby: `緊鄰國家坎道基植物園出入口。`
+      },
+      {
+        id: `white-house-hotel`,
+        zone: `kandawgyi`,
+        zoneLabel: `南區植物園與湖畔區`,
+        theme: `farm-lake`,
+        themeLabel: `草莓牧場與湖景餐桌`,
+        name: `彬烏倫白宮飯店餐廳（White House Hotel）`,
+        location: `彬烏倫南區旅宿度假帶`,
+        bestTime: `07:00–10:00（飯店晨間早餐）`,
+        timeSlots: [`morning`],
+        price: `房客早餐／價格合理`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `hotel-breakfast`,
+        dishes: [
+          { name: `現代風飯店精緻早餐`, veg: true },
+          { name: `高原鮮果與熱茶咖啡`, veg: true }
+        ],
+        tip: `房間現代豪華且定價合理，飯店附設泳池並有友善熱情的服務團隊，早餐表現深受住客好評。`,
+        detail: `不同於老派殖民旅店，白宮飯店以現代典雅設計與寧靜氛圍贏得旅客喜愛，適合希望在旅程中好好休息、早晨悠閒吃頓豐盛早餐的旅人。`,
+        nearby: `往南區湖畔與花園景點車程皆十分短暫。`
+      },
+
+      // Zone 4: Suburban Farms & Coffee Estates
+      {
+        id: `december-garden`,
+        zone: `farms`,
+        zoneLabel: `郊區農場與咖啡莊園區`,
+        theme: `farm-lake`,
+        themeLabel: `草莓牧場與湖景餐桌`,
+        name: `十二月花園（December Garden）`,
+        location: `彬烏倫郊區花園農場帶`,
+        bestTime: `09:00–17:00（11–2 月草莓季最美）`,
+        timeSlots: [`morning`, `lunch`, `afternoon`],
+        price: `平實親民`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `december-strawberry`,
+        photoUrl: `https://upload.wikimedia.org/wikipedia/commons/a/ae/December_Garden%2C_Pyin_Oo_Lwin.jpg` ,
+        photoCredit: `照片：Ninjastrikers／Wikimedia Commons（CC BY-SA 4.0）` ,
+        photoSource: `https://commons.wikimedia.org/wiki/File:December_Garden,_Pyin_Oo_Lwin.jpg`,
+        dishes: [
+          { name: `自家草莓園鮮打草莓飲料與甜點`, veg: true },
+          { name: `自有大型牛場直送鮮奶製品與甜點`, veg: true },
+          { name: `產地現採新鮮草莓`, veg: true }
+        ],
+        tip: `在緬甸曼德勒省旅遊必去一次！連當地人都從小吃到大，園區擴建後結合採果草莓園、大型乳牛場與滿園打卡拍照景點。`,
+        detail: `十二月花園的強項在於「完全自產自銷」的新鮮度：草莓直接從自家農田採摘，牛奶直接來自自有牧場，做成濃醇奶酪、冰淇淋與粉紅草莓飲品，步調輕鬆又超好拍。`,
+        nearby: `可順遊適合親子探險的「恐龍公園 Dinosaur Garden」。`
+      },
+      {
+        id: `december-farm`,
+        zone: `farms`,
+        zoneLabel: `郊區農場與咖啡莊園區`,
+        theme: `farm-lake`,
+        themeLabel: `草莓牧場與湖景餐桌`,
+        name: `十二月農場（December Farm）`,
+        location: `No.9A, Forest Street, Pyin Oo Lwin`,
+        bestTime: `08:30–17:00（早午餐與午後）`,
+        timeSlots: [`morning`, `lunch`, `afternoon`],
+        price: `平實中等`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `organic-farm`,
+        dishes: [
+          { name: `農場現榨純草莓汁`, veg: true },
+          { name: `產地現採有機鮮蔬沙拉`, veg: true }
+        ],
+        tip: `坐落於林蔭靜謐的 Forest Street，主打純淨清爽的有機沙拉與無添加現榨果汁，推薦給喜愛健康蔬食的旅人。`,
+        detail: `與熱鬧的花園觀光區略有不同，December Farm 呈現出林間木屋與有機菜圃的恬靜氣息，每一口清脆生菜都帶有高原早晚溫差孕育的清甜。`,
+        nearby: `位於 Forest Street 周邊，距離郊區草莓田不遠。`
+      },
+      {
+        id: `pway-taung-coffee`,
+        zone: `farms`,
+        zoneLabel: `郊區農場與咖啡莊園區`,
+        theme: `coffee-bakery`,
+        themeLabel: `高山咖啡與殖民烘焙`,
+        name: `Pway Taung 咖啡技術發展園＆精品咖啡莊園區`,
+        location: `曼德勒—腊戌公路里程標 39 號附近（佔地 386.3 英畝）`,
+        bestTime: `08:00–17:00（免費入園參觀）`,
+        timeSlots: [`morning`, `lunch`, `afternoon`],
+        price: `免費入園；咖啡與豆類伴手禮實惠`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `coffee-estate`,
+        dishes: [
+          { name: `莊園現煮醇厚高山黑咖啡`, veg: true },
+          { name: `在地特色簡餐`, veg: false },
+          { name: `產地烘焙單品豆與草莓酒伴手禮`, veg: true }
+        ],
+        tip: `緬甸農業局打造「從種子到杯子」的免費生態咖啡莊園！園內有百年老榕樹、人行天橋與泥炭沼澤步行棧道；想買整包烘焙咖啡豆當伴手禮，這裡與鎮上比曼德勒市區便宜非常多。`,
+        detail: `彬烏倫與南撣邦瓦湳（Ywangan）並列緬甸精品咖啡雙核心，擁有大型現代化處理廠與 HACCP 國際食安認證，常見白花、蜂蜜、檸檬與烏龍茶感尾韻。11–2 月盛產期亦可順訪周邊 235 英畝草莓田體驗採果。`,
+        nearby: `沿曼德勒—腊戌公路往郊區展開，適合包車串聯半日莊園深度遊。`
+      },
+
+      // Zone 5: Suburban Waterfalls & Cave Landmarks
+      {
+        id: `anisakan-falls`,
+        zone: `nature`,
+        zoneLabel: `近郊瀑布與洞窟景點區`,
+        theme: `market-trail`,
+        themeLabel: `街頭市集與景點補給`,
+        name: `阿尼薩坎瀑布山徑草莓攤（達陶江瀑布）`,
+        location: `彬烏倫以南約 9 公里（阿尼薩坎村，開放 08:00–17:00）`,
+        bestTime: `08:00–12:00（清晨避開人潮賞日出最佳）`,
+        timeSlots: [`morning`, `lunch`],
+        price: `路邊草莓比市區早市更便宜！`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `anisakan-waterfall`,
+        dishes: [
+          { name: `山徑村民路邊現賣新鮮草莓`, veg: true },
+          { name: `山區簡易消暑飲水`, veg: true }
+        ],
+        tip: `前往瀑布底需經歷 30–45 分鐘陡峭徒步，因瀑布周邊商店極少，出發前請務必自備飲水、零食、泳衣與防蚊液，並穿防滑鞋；回程別忘了跟沿途村民買幾盒鮮採草莓！`,
+        detail: `阿尼薩坎瀑布（當地稱 Dat Taw Gyaint）擁有超過 120 公尺的史詩級落差與清涼水霧，底部設有天然水池供旅人徒步後跳水消暑。推薦從市區搭摩托計程車穿梭鄉間小路前往。`,
+        nearby: `可順道走訪少有人知、靜謐潔白的「法達拉觀景塔」（Shwe Chaung 村）俯瞰山城全景。`
+      },
+      {
+        id: `peik-chin-myaung`,
+        zone: `nature`,
+        zoneLabel: `近郊瀑布與洞窟景點區`,
+        theme: `market-trail`,
+        themeLabel: `街頭市集與景點補給`,
+        name: `佩欽妙洞穴入口市集（Maha Nandamu Cave）`,
+        location: `Lashio Road 往 Wetwun 村旁（鎮東約 19 公里，開放 06:00–18:00）`,
+        bestTime: `08:00–16:00（30 分鐘車程）`,
+        timeSlots: [`morning`, `lunch`, `afternoon`],
+        price: `銅板小吃價`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `limestone-cave`,
+        dishes: [
+          { name: `洞口在地攤販新鮮傳統小吃`, veg: true },
+          { name: `清涼飲品與季節鮮果`, veg: true }
+        ],
+        tip: `洞穴為神聖佛教聖地，務必遮蓋肩膀與膝蓋（禁止短褲與拖鞋），部分區域需赤腳，建議穿好穿脫的鞋款；逛完洞穴步行幾分鐘還有一座三層瀑布。`,
+        detail: `形成於 2.3 至 3.1 億年前的巨大石灰岩鐘乳石洞穴（長達 1,600 英尺），內部涼爽且有地下溪流流經無數佛像與壁龕，許多朝聖者會用瓶子盛裝洞壁滲出的天然泉水。走出洞口即可在當地攤位買杯冷飲與小吃補充體力。`,
+        nearby: `洞穴旁三層瀑布與 Pwe Kauk Falls 瀑布景點。`
+      },
+      {
+        id: `deedote-and-viewpoint`,
+        zone: `nature`,
+        zoneLabel: `近郊瀑布與洞窟景點區`,
+        theme: `market-trail`,
+        themeLabel: `街頭市集與景點補給`,
+        name: `迪多克瀑布餐館（藍湖）＆ 法達拉觀景延伸`,
+        location: `曼德勒往彬烏倫沿線（距曼德勒約 40 公里）`,
+        bestTime: `09:00–15:30（搭嘟嘟車戲水一日遊）`,
+        timeSlots: [`morning`, `lunch`, `afternoon`],
+        price: `平實在地價`,
+        vegFriendly: true,
+        scenic: true,
+        visual: `deedote-bluelagoon`,
+        dishes: [
+          { name: `瀑布旁在地餐館熱食午餐`, veg: false },
+          { name: `清涼飲料與簡便補給`, veg: true }
+        ],
+        tip: `迪多克瀑布以如夢似幻的「藍湖」天然泳池聞名（水深依季節多在 2 公尺內），瀑布旁的當地餐館不僅能吃熱食午餐，還貼心備有洗手間方便遊客！`,
+        detail: `若從曼德勒搭嘟嘟車上山前往彬烏倫，迪多克瀑布（Dee Dote）是最令人驚豔的半途跳水消暑秘境。若回程想找尋完全避開人群的角落，不妨順遊 Shwe Chaung 村的「法達拉觀景塔」，在潔白山丘寺廟吹風看全景。`,
+        nearby: `曼德勒—彬烏倫山區公路沿線，或可繼續往昔卜搭火車穿越谷特高架橋。`
+      }
+    ];
+
+    const PRESET_TRAILS = {
+      classic: {
+        label: `經典山城一日路線`,
+        ids: [`purcell-tea-bakery`, `maymyo-markets`, `bamboo-cafe`, `union-cafe`, `onepiece-bbq`]
+      },
+      'coffee-berry': {
+        label: `草莓與咖啡莊園漫旅`,
+        ids: [`pway-taung-coffee`, `december-garden`, `december-farm`, `woodlands-cafe`]
+      },
+      veg: {
+        label: `素食友善文化尋味`,
+        ids: [`krishna`, `homemade-tofu`, `feel-kandawgyi`, `december-farm`, `peik-chin-myaung`]
+      }
+    };
+
+    const appState = {
+      activeZone: `all`,
+      activeTheme: `all`,
+      activeTime: `all`,
+      searchQuery: ``,
+      sortMode: `zone`,
+      vegOnly: false,
+      scenicOnly: false,
+      savedIds: [],
+      visitedIds: [],
+      notes: {},
+      expandedIds: []
+    };
+
+    function renderVisualSvg(visualKey) {
+      const svgs = {
+        'mohinga-feast': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <circle cx="265" cy="40" r="24" fill="var(--primary-container)" />
+          <path d="M0 135 Q160 115 320 140 L320 180 L0 180 Z" fill="var(--surface-container)" />
+          <ellipse cx="145" cy="128" rx="68" ry="18" fill="var(--outline-variant)" />
+          <path d="M82 95 C82 140 208 140 208 95 Z" fill="var(--primary)" />
+          <ellipse cx="145" cy="95" rx="63" ry="16" fill="var(--illust-broth)" />
+          <path d="M105 94 Q130 84 155 96 T188 92" fill="none" stroke="var(--illust-cream)" stroke-width="3" stroke-linecap="round" />
+          <circle cx="132" cy="92" r="6" fill="var(--illust-cream)" />
+          <circle cx="165" cy="95" r="5" fill="var(--illust-leaf)" />
+          <polygon points="108,82 126,74 128,90" fill="var(--illust-gold)" />
+          <path d="M126 65 Q122 50 130 38 M152 62 Q158 47 150 35" fill="none" stroke="var(--on-surface-variant)" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          <circle cx="242" cy="118" r="26" fill="var(--illust-cream)" stroke="var(--outline-variant)" stroke-width="2" />
+          <circle cx="242" cy="118" r="18" fill="var(--illust-leaf)" />
+          <circle cx="236" cy="113" r="4" fill="var(--illust-berry)" />
+          <circle cx="248" cy="122" r="3" fill="var(--illust-gold)" />
+        </svg>`,
+        'colonial-terrace': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <rect x="20" y="20" width="280" height="140" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <path d="M40 160 L40 62 A40 40 0 0 1 120 62 L120 160" fill="var(--surface-white)" stroke="var(--secondary)" stroke-width="2" />
+          <path d="M200 160 L200 62 A40 40 0 0 1 280 62 L280 160" fill="var(--surface-white)" stroke="var(--secondary)" stroke-width="2" />
+          <line x1="80" y1="22" x2="80" y2="54" stroke="var(--secondary)" stroke-width="2" />
+          <circle cx="80" cy="60" r="8" fill="var(--illust-gold)" />
+          <line x1="240" y1="22" x2="240" y2="54" stroke="var(--secondary)" stroke-width="2" />
+          <circle cx="240" cy="60" r="8" fill="var(--illust-gold)" />
+          <rect x="65" y="128" width="190" height="14" rx="4" fill="var(--illust-coffee)" />
+          <ellipse cx="135" cy="122" rx="26" ry="8" fill="var(--illust-cream)" stroke="var(--outline-variant)" />
+          <ellipse cx="135" cy="120" rx="18" ry="5" fill="var(--primary)" />
+          <ellipse cx="185" cy="122" rx="18" ry="6" fill="var(--illust-cream)" stroke="var(--outline-variant)" />
+          <circle cx="185" cy="118" r="5" fill="var(--illust-leaf)" />
+        </svg>`,
+        'indian-thali': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--primary-container)" />
+          <rect x="0" y="125" width="320" height="55" fill="var(--surface-container)" />
+          <circle cx="160" cy="96" r="62" fill="var(--illust-gold)" />
+          <circle cx="160" cy="96" r="55" fill="var(--surface-white)" />
+          <circle cx="130" cy="76" r="17" fill="var(--primary)" />
+          <circle cx="176" cy="72" r="16" fill="var(--illust-broth)" />
+          <circle cx="195" cy="108" r="15" fill="var(--illust-leaf)" />
+          <ellipse cx="144" cy="116" rx="22" ry="15" fill="var(--illust-cream)" stroke="var(--outline-variant)" />
+          <circle cx="130" cy="76" r="4" fill="var(--illust-leaf)" />
+          <circle cx="176" cy="72" r="3" fill="var(--illust-cream)" />
+        </svg>`,
+        'naan-curry': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-container-low)" />
+          <circle cx="115" cy="95" r="46" fill="var(--illust-gold)" opacity="0.35" />
+          <path d="M68 105 C65 70 110 52 142 66 C168 78 158 122 120 128 C88 132 70 120 68 105 Z" fill="var(--illust-broth)" stroke="var(--secondary)" stroke-width="2" />
+          <ellipse cx="105" cy="88" rx="8" ry="5" fill="var(--illust-coffee)" opacity="0.35" />
+          <ellipse cx="128" cy="102" rx="10" ry="6" fill="var(--illust-coffee)" opacity="0.3" />
+          <path d="M175 102 C175 135 255 135 255 102 Z" fill="var(--illust-brick)" />
+          <ellipse cx="215" cy="102" rx="40" ry="11" fill="var(--illust-gold)" />
+          <circle cx="208" cy="100" r="5" fill="var(--illust-cream)" />
+          <circle cx="225" cy="102" r="4" fill="var(--illust-leaf)" />
+        </svg>`,
+        'lassi-chapati': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <rect x="0" y="132" width="320" height="48" fill="var(--surface-container)" />
+          <polygon points="105,46 155,46 146,136 114,136" fill="var(--illust-cream)" stroke="var(--outline)" stroke-width="2" />
+          <polygon points="108,58 152,58 145,132 115,132" fill="var(--illust-broth)" opacity="0.85" />
+          <line x1="138" y1="24" x2="128" y2="90" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+          <circle cx="212" cy="122" r="32" fill="var(--illust-gold)" opacity="0.8" />
+          <circle cx="222" cy="112" r="30" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+          <circle cx="222" cy="112" r="14" fill="var(--illust-leaf)" />
+        </svg>`,
+        'purcell-bakery': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <path d="M0 140 Q120 112 320 135 L320 180 L0 180 Z" fill="var(--surface-container)" />
+          <rect x="62" y="42" width="44" height="104" fill="var(--illust-brick)" />
+          <polygon points="58,42 84,18 110,42" fill="var(--on-surface)" />
+          <circle cx="84" cy="64" r="11" fill="var(--illust-cream)" stroke="var(--on-surface)" stroke-width="2" />
+          <line x1="84" y1="64" x2="84" y2="57" stroke="var(--on-surface)" stroke-width="1.8" />
+          <line x1="84" y1="64" x2="90" y2="66" stroke="var(--on-surface)" stroke-width="1.8" />
+          <rect x="148" y="98" width="58" height="44" rx="6" fill="var(--illust-cream)" stroke="var(--outline)" stroke-width="1.5" />
+          <path d="M206 108 C220 108 220 132 206 132" fill="none" stroke="var(--outline)" stroke-width="3" />
+          <ellipse cx="177" cy="100" rx="25" ry="6" fill="var(--illust-coffee)" />
+          <rect x="228" y="106" width="54" height="36" rx="8" fill="var(--illust-broth)" stroke="var(--secondary)" stroke-width="1.5" />
+          <rect x="242" y="114" width="18" height="12" rx="2" fill="var(--illust-cream)" />
+        </svg>`,
+        'morning-market': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--primary-container)" />
+          <polygon points="20,45 300,45 285,18 35,18" fill="var(--primary)" />
+          <rect x="20" y="45" width="280" height="8" fill="var(--illust-cream)" />
+          <ellipse cx="90" cy="135" rx="45" ry="18" fill="var(--secondary)" />
+          <circle cx="75" cy="122" r="10" fill="var(--illust-berry)" />
+          <circle cx="93" cy="118" r="11" fill="var(--illust-berry)" />
+          <circle cx="108" cy="125" r="9" fill="var(--illust-berry)" />
+          <ellipse cx="190" cy="130" rx="34" ry="20" fill="var(--on-surface)" />
+          <ellipse cx="190" cy="118" rx="30" ry="10" fill="var(--illust-broth)" />
+          <ellipse cx="262" cy="135" rx="30" ry="15" fill="var(--illust-cream)" stroke="var(--outline)" />
+          <circle cx="262" cy="132" r="14" fill="var(--illust-leaf)" />
+        </svg>`,
+        'railway-street': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <line x1="0" y1="150" x2="320" y2="150" stroke="var(--outline)" stroke-width="3" />
+          <line x1="0" y1="162" x2="320" y2="162" stroke="var(--outline)" stroke-width="3" />
+          <rect x="28" y="34" width="126" height="106" rx="6" fill="var(--illust-brick)" />
+          <rect x="44" y="54" width="38" height="44" rx="3" fill="var(--illust-cream)" />
+          <rect x="96" y="54" width="38" height="44" rx="3" fill="var(--illust-cream)" />
+          <circle cx="235" cy="112" r="36" fill="var(--illust-cream)" stroke="var(--outline-variant)" stroke-width="2" />
+          <circle cx="235" cy="112" r="24" fill="var(--illust-leaf-soft)" />
+          <circle cx="228" cy="108" r="5" fill="var(--illust-berry)" />
+          <circle cx="244" cy="118" r="5" fill="var(--illust-gold)" />
+        </svg>`,
+        'shan-tofu': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-container-low)" />
+          <ellipse cx="160" cy="128" rx="95" ry="26" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="2" />
+          <polygon points="105,105 142,95 152,115 115,126" fill="var(--illust-gold)" stroke="var(--secondary)" />
+          <polygon points="148,92 186,84 196,105 158,114" fill="var(--illust-gold)" stroke="var(--secondary)" />
+          <polygon points="168,112 206,104 214,124 176,132" fill="var(--illust-gold)" stroke="var(--secondary)" />
+          <path d="M122 100 Q160 112 195 102" fill="none" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />
+          <circle cx="135" cy="104" r="3" fill="var(--illust-leaf)" />
+          <circle cx="176" cy="96" r="3" fill="var(--illust-leaf)" />
+        </svg>`,
+        'shan-noodle': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <path d="M84 94 C84 148 236 148 236 94 Z" fill="var(--tertiary)" />
+          <ellipse cx="160" cy="94" rx="76" ry="18" fill="var(--illust-cream)" stroke="var(--outline-variant)" />
+          <path d="M108 92 Q135 80 162 94 T210 90" fill="none" stroke="var(--illust-gold)" stroke-width="4" stroke-linecap="round" />
+          <path d="M115 100 Q145 90 175 102 T205 98" fill="none" stroke="var(--illust-gold)" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="152" cy="86" r="10" fill="var(--primary)" />
+          <circle cx="182" cy="90" r="6" fill="var(--illust-leaf)" />
+          <line x1="210" y1="45" x2="155" y2="82" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+          <line x1="222" y1="54" x2="162" y2="88" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+        </svg>`,
+        'onepiece-bbq': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--on-surface)" />
+          <circle cx="62" cy="48" r="22" fill="var(--primary)" />
+          <line x1="62" y1="16" x2="62" y2="26" stroke="var(--illust-gold)" stroke-width="2" />
+          <ellipse cx="235" cy="65" rx="34" ry="10" fill="var(--illust-gold)" />
+          <path d="M214 63 C214 40 256 40 256 63 Z" fill="var(--illust-gold)" />
+          <rect x="214" y="54" width="42" height="6" fill="var(--illust-berry)" />
+          <rect x="60" y="122" width="160" height="22" rx="4" fill="var(--illust-brick)" />
+          <line x1="78" y1="115" x2="132" y2="115" stroke="var(--illust-cream)" stroke-width="3" />
+          <circle cx="92" cy="115" r="6" fill="var(--illust-gold)" />
+          <circle cx="106" cy="115" r="6" fill="var(--primary)" />
+          <circle cx="120" cy="115" r="6" fill="var(--illust-leaf)" />
+          <line x1="150" y1="115" x2="204" y2="115" stroke="var(--illust-cream)" stroke-width="3" />
+          <circle cx="164" cy="115" r="6" fill="var(--primary)" />
+          <circle cx="178" cy="115" r="6" fill="var(--illust-gold)" />
+        </svg>`,
+        'indian-sweets': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--primary-container)" />
+          <ellipse cx="140" cy="126" rx="76" ry="20" fill="var(--illust-cream)" stroke="var(--secondary)" stroke-width="2" />
+          <polygon points="105,112 128,98 150,112 128,126" fill="var(--illust-gold)" />
+          <polygon points="148,112 170,98 192,112 170,126" fill="var(--primary)" />
+          <circle cx="148" cy="96" r="10" fill="var(--illust-broth)" />
+          <rect x="226" y="88" width="46" height="44" rx="6" fill="var(--illust-coffee)" />
+          <path d="M272 98 C284 98 284 120 272 120" fill="none" stroke="var(--illust-coffee)" stroke-width="3" />
+        </svg>`,
+        'union-lakeview': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <rect x="0" y="122" width="320" height="58" fill="var(--illust-water-light)" />
+          <path d="M10 142 Q90 135 180 144 T310 138" fill="none" stroke="var(--illust-water)" stroke-width="1.5" opacity="0.6" />
+          <rect x="42" y="40" width="94" height="82" fill="var(--surface-white)" stroke="var(--outline)" stroke-width="1.5" />
+          <rect x="42" y="68" width="94" height="4" fill="var(--secondary)" />
+          <rect x="42" y="96" width="94" height="4" fill="var(--secondary)" />
+          <polygon points="35,40 89,16 143,40" fill="var(--primary)" />
+          <circle cx="228" cy="112" r="42" fill="var(--illust-broth)" stroke="var(--secondary)" stroke-width="3" />
+          <circle cx="228" cy="112" r="34" fill="var(--illust-cream)" />
+          <circle cx="215" cy="102" r="6" fill="var(--illust-berry)" />
+          <circle cx="240" cy="106" r="6" fill="var(--illust-berry)" />
+          <circle cx="225" cy="124" r="6" fill="var(--illust-berry)" />
+          <circle cx="238" cy="122" r="4" fill="var(--illust-leaf)" />
+        </svg>`,
+        'bamboo-cafe': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--tertiary-container)" />
+          <circle cx="65" cy="48" r="36" fill="var(--illust-leaf-soft)" opacity="0.6" />
+          <circle cx="260" cy="42" r="42" fill="var(--illust-leaf-soft)" opacity="0.5" />
+          <polygon points="75,68 160,26 245,68" fill="var(--secondary)" />
+          <line x1="95" y1="68" x2="95" y2="155" stroke="var(--illust-gold)" stroke-width="6" />
+          <line x1="225" y1="68" x2="225" y2="155" stroke="var(--illust-gold)" stroke-width="6" />
+          <polygon points="132,96 164,96 158,146 138,146" fill="var(--illust-broth)" stroke="var(--outline)" />
+          <line x1="154" y1="78" x2="148" y2="110" stroke="var(--illust-leaf)" stroke-width="3" />
+          <ellipse cx="192" cy="136" rx="22" ry="12" fill="var(--illust-cream)" stroke="var(--outline)" />
+        </svg>`,
+        'woodlands-wine': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-container)" />
+          <circle cx="160" cy="90" r="64" fill="var(--surface-container-low)" />
+          <path d="M112 42 L152 42 C152 84 112 84 112 42 Z" fill="var(--illust-cream)" stroke="var(--on-surface)" stroke-width="2" />
+          <path d="M114 60 L150 60 C148 80 116 80 114 60 Z" fill="var(--data-4)" />
+          <line x1="132" y1="78" x2="132" y2="132" stroke="var(--on-surface)" stroke-width="2.5" />
+          <line x1="114" y1="132" x2="150" y2="132" stroke="var(--on-surface)" stroke-width="2.5" />
+          <rect x="178" y="84" width="46" height="46" rx="8" fill="var(--illust-coffee)" />
+          <circle cx="201" cy="64" r="6" fill="var(--primary)" />
+          <circle cx="215" cy="70" r="6" fill="var(--illust-leaf)" />
+        </svg>`,
+        'lahpet-thoke': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <circle cx="160" cy="92" r="56" fill="var(--illust-cream)" stroke="var(--secondary)" stroke-width="3" />
+          <circle cx="160" cy="92" r="24" fill="var(--illust-leaf)" />
+          <circle cx="130" cy="74" r="11" fill="var(--illust-gold)" />
+          <circle cx="190" cy="74" r="11" fill="var(--illust-berry)" />
+          <circle cx="132" cy="112" r="10" fill="var(--illust-broth)" />
+          <circle cx="188" cy="112" r="10" fill="var(--surface-container-high)" />
+        </svg>`,
+        'hotel-breakfast': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <rect x="24" y="114" width="272" height="46" rx="6" fill="var(--illust-water-light)" />
+          <rect x="74" y="54" width="172" height="60" rx="4" fill="var(--surface-white)" stroke="var(--outline-variant)" />
+          <circle cx="128" cy="86" r="18" fill="var(--primary-container)" stroke="var(--primary)" />
+          <rect x="172" y="72" width="38" height="28" rx="6" fill="var(--illust-gold)" />
+        </svg>`,
+        'december-strawberry': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--primary-container)" />
+          <path d="M0 140 Q160 120 320 145 L320 180 L0 180 Z" fill="var(--illust-leaf-soft)" />
+          <polygon points="105,60 155,60 145,142 115,142" fill="var(--illust-cream)" stroke="var(--outline)" stroke-width="2" />
+          <polygon points="108,82 152,82 144,138 116,138" fill="var(--illust-berry-light)" />
+          <circle cx="130" cy="60" r="16" fill="var(--illust-cream)" />
+          <path d="M188 106 C188 86 218 86 218 106 C218 128 203 142 203 142 C203 142 188 128 188 106 Z" fill="var(--illust-berry)" />
+          <path d="M193 90 L203 82 L213 90 Z" fill="var(--illust-leaf)" />
+          <path d="M230 112 C230 96 254 96 254 112 C254 130 242 142 242 142 C242 142 230 130 230 112 Z" fill="var(--illust-berry)" />
+        </svg>`,
+        'organic-farm': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--tertiary-container)" />
+          <path d="M0 130 L320 130 L320 180 L0 180 Z" fill="var(--surface-container-low)" />
+          <path d="M72 95 C72 135 162 135 162 95 Z" fill="var(--illust-gold)" />
+          <circle cx="105" cy="88" r="14" fill="var(--illust-leaf)" />
+          <circle cx="128" cy="86" r="15" fill="var(--illust-leaf-soft)" />
+          <circle cx="118" cy="94" r="6" fill="var(--illust-berry)" />
+          <rect x="200" y="68" width="44" height="64" rx="6" fill="var(--illust-berry-light)" stroke="var(--primary)" stroke-width="2" />
+          <rect x="208" y="54" width="28" height="14" rx="2" fill="var(--illust-cream)" stroke="var(--outline)" />
+        </svg>`,
+        'coffee-estate': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <path d="M0 135 Q160 112 320 138 L320 180 L0 180 Z" fill="var(--illust-leaf-soft)" />
+          <rect x="85" y="72" width="16" height="66" fill="var(--illust-coffee)" />
+          <circle cx="93" cy="56" r="38" fill="var(--illust-leaf)" />
+          <circle cx="65" cy="70" r="24" fill="var(--illust-leaf)" />
+          <circle cx="122" cy="70" r="24" fill="var(--illust-leaf)" />
+          <circle cx="185" cy="84" r="9" fill="var(--illust-berry)" />
+          <circle cx="204" cy="95" r="9" fill="var(--illust-berry)" />
+          <rect x="228" y="96" width="48" height="44" rx="8" fill="var(--illust-cream)" stroke="var(--illust-coffee)" stroke-width="2" />
+          <ellipse cx="252" cy="96" rx="22" ry="6" fill="var(--illust-coffee)" />
+        </svg>`,
+        'anisakan-waterfall': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--tertiary-container)" />
+          <polygon points="0,180 0,48 92,35 110,180" fill="var(--illust-leaf)" />
+          <polygon points="320,180 320,38 215,50 205,180" fill="var(--illust-leaf)" />
+          <rect x="128" y="25" width="58" height="118" fill="var(--illust-water-light)" />
+          <line x1="142" y1="30" x2="142" y2="138" stroke="var(--surface-white)" stroke-width="3" />
+          <line x1="164" y1="30" x2="164" y2="138" stroke="var(--surface-white)" stroke-width="3" />
+          <ellipse cx="158" cy="148" rx="75" ry="18" fill="var(--illust-water)" />
+          <circle cx="256" cy="142" r="18" fill="var(--secondary)" />
+          <circle cx="250" cy="132" r="6" fill="var(--illust-berry)" />
+          <circle cx="262" cy="134" r="6" fill="var(--illust-berry)" />
+        </svg>`,
+        'limestone-cave': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--surface-container-high)" />
+          <path d="M55 180 L55 72 C55 20 265 20 265 72 L265 180 Z" fill="var(--on-surface)" />
+          <polygon points="105,34 115,72 125,34" fill="var(--illust-stone)" />
+          <polygon points="195,34 205,78 215,34" fill="var(--illust-stone)" />
+          <circle cx="160" cy="118" r="26" fill="var(--illust-gold)" opacity="0.9" />
+          <path d="M142 142 L178 142 L160 108 Z" fill="var(--primary)" />
+          <ellipse cx="160" cy="160" rx="80" ry="14" fill="var(--illust-water)" />
+        </svg>`,
+        'deedote-bluelagoon': `<svg viewBox="0 0 320 180" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--illust-sky)" />
+          <ellipse cx="135" cy="118" rx="95" ry="34" fill="var(--illust-water-light)" stroke="var(--illust-water)" stroke-width="2" />
+          <ellipse cx="135" cy="138" rx="78" ry="22" fill="var(--illust-water)" />
+          <polygon points="215,72 268,45 312,72" fill="var(--secondary)" />
+          <rect x="228" y="72" width="72" height="58" fill="var(--surface-white)" stroke="var(--outline)" />
+          <rect x="242" y="92" width="24" height="38" fill="var(--primary)" />
+        </svg>`
+      };
+      return svgs[visualKey] || svgs['purcell-bakery'];
+    }
+
+    function getFilteredVenues() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      let list = VENUES.filter((v) => {
+        if (appState.activeZone !== `all` && v.zone !== appState.activeZone) return false;
+        if (appState.activeTheme !== `all` && v.theme !== appState.activeTheme) return false;
+        if (appState.activeTime !== `all` && !v.timeSlots.includes(appState.activeTime)) return false;
+        if (appState.vegOnly && !v.vegFriendly) return false;
+        if (appState.scenicOnly && !v.scenic) return false;
+        if (q) {
+          const hay = [
+            v.name,
+            v.zoneLabel,
+            v.themeLabel,
+            v.location,
+            v.tip,
+            v.detail,
+            ...v.dishes.map((d) => d.name)
+          ].join(` `).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (appState.sortMode === `saved-first`) {
+        list = [...list].sort((a, b) => {
+          const aSaved = appState.savedIds.includes(a.id) ? 0 : 1;
+          const bSaved = appState.savedIds.includes(b.id) ? 0 : 1;
+          return aSaved - bSaved;
+        });
+      } else if (appState.sortMode === `veg-first`) {
+        list = [...list].sort((a, b) => (a.vegFriendly === b.vegFriendly ? 0 : a.vegFriendly ? -1 : 1));
+      }
+      return list;
+    }
+
+    function updateZoneUI() {
+      const zone = ZONES[appState.activeZone] || ZONES.all;
+      const badge = document.getElementById(`zone-brief-badge`);
+      const title = document.getElementById(`zone-brief-title`);
+      const desc = document.getElementById(`zone-brief-desc`);
+      const metaList = document.getElementById(`zone-meta-list`);
+      const resetBtn = document.getElementById(`zone-reset-btn`);
+
+      if (badge) badge.textContent = zone.badge;
+      if (title) title.textContent = zone.title;
+      if (desc) desc.textContent = zone.desc;
+      if (metaList) {
+        metaList.innerHTML = `
+          <div class="zone-meta-item"><span class="zone-meta-label">必吃代表：</span><span>${zone.mustEat}</span></div>
+          <div class="zone-meta-item"><span class="zone-meta-label">交通漫遊：</span><span>${zone.transport}</span></div>
+          <div class="zone-meta-item"><span class="zone-meta-label">順遊地標：</span><span>${zone.landmarks}</span></div>
+        `;
+      }
+      if (resetBtn) {
+        resetBtn.hidden = appState.activeZone === `all`;
+      }
+
+      document.querySelectorAll(`.zone-tabs-bar .btn`).forEach((btn) => {
+        const isActive = btn.dataset.zone === appState.activeZone;
+        btn.classList.toggle(`is-active`, isActive);
+        btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+      });
+
+      const nodeIds = [`downtown`, `railway`, `kandawgyi`, `farms`, `nature`];
+      nodeIds.forEach((id) => {
+        const g = document.getElementById(`map-node-${id}`);
+        if (!g) return;
+        const circle = g.querySelector(`.node-ring`);
+        if (!circle) return;
+        const selected = appState.activeZone === id;
+        circle.setAttribute(`stroke-width`, selected ? `4` : `2`);
+        circle.setAttribute(`fill`, selected ? `var(--primary-container)` : (id === `kandawgyi` ? `var(--tertiary-container)` : `var(--surface-container-low)`));
+      });
+    }
+
+    function renderVenues() {
+      const grid = document.getElementById(`venues-grid`);
+      const kpiVisible = document.getElementById(`kpi-visible-count`);
+      const statusText = document.getElementById(`results-status-text`);
+      if (!grid) return;
+
+      const filtered = getFilteredVenues();
+      if (kpiVisible) kpiVisible.textContent = String(filtered.length);
+      if (statusText) statusText.textContent = `顯示 ${filtered.length} / ${VENUES.length} 處精選據點`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state-box" style="grid-column: 1 / -1;">
+            <strong>找不到完全符合目前條件的餐廳或市集</strong>
+            <p style="margin:0; color: var(--on-surface-variant);">試著放寬區域或用餐時段限制，或清除搜尋關鍵字重新探索彬烏倫美食。</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="resetAllFilters()">重設所有篩選條件</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((v) => {
+        const isSaved = appState.savedIds.includes(v.id);
+        const isExpanded = appState.expandedIds.includes(v.id);
+        const dishHtml = v.dishes.map((d) =>
+          `<span class="dish-tag ${d.veg ? `is-veg` : ``}">${d.name}${d.veg ? `（素食可）` : ``}</span>`
+        ).join(``);
+
+        return `
+          <div class="venue-wrapper">
+            <article class="venue-card">
+              <div class="venue-visual">
+                ${renderVisualSvg(v.visual)}
+                ${v.photoUrl ? `<img class="venue-photo" src="${v.photoUrl}" alt="${v.name} 的實景照片" loading="lazy" onerror="this.style.display='none'">` : ``}
+                ${v.photoSource ? `<a class="photo-credit" href="${v.photoSource}" target="_blank" rel="noopener noreferrer" aria-label="查看照片來源">${v.photoCredit || `查看照片來源`}</a>` : ``}
+                <div class="visual-badge-float">
+                  <span class="badge-emerald">${v.zoneLabel}</span>
+                  ${v.vegFriendly ? `<span class="badge-terracotta">素食友善</span>` : ``}
+                </div>
+                <span class="visual-time-float">${v.price}</span>
+              </div>
+              <div class="venue-body">
+                <div class="venue-meta-top">
+                  <span>${v.themeLabel}</span>
+                  <span>${v.bestTime}</span>
+                </div>
+                <h3 class="venue-name">${v.name}</h3>
+                <p class="venue-address">
+                  <i data-lucide="map-pin" aria-hidden="true" width="15" height="15" style="flex-shrink:0; margin-top:3px;"></i>
+                  <span>${v.location}</span>
+                </p>
+                <div class="venue-dishes" aria-label="推薦招牌菜色">
+                  ${dishHtml}
+                </div>
+                <div class="venue-tip-box">
+                  <span class="venue-tip-title">旅人實測貼士：</span>${v.tip}
+                </div>
+                <div class="venue-expanded-panel" id="detail-${v.id}" ${isExpanded ? `` : `hidden`}>
+                  <div><strong>風味深度故事：</strong>${v.detail}</div>
+                  <div><strong>順遊建議：</strong>${v.nearby}</div>
+                </div>
+                <div class="venue-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="toggleVenueDetail('${v.id}')" aria-expanded="${isExpanded ? `true` : `false`}">
+                    ${isExpanded ? `收合食記` : `展開詳細食記`}
+                  </button>
+                  <button type="button" class="btn btn-emerald btn-sm ${isSaved ? `is-saved` : ``}" onclick="toggleSaveVenue('${v.id}')">
+                    <i data-lucide="${isSaved ? `check` : `plus`}" aria-hidden="true" width="15" height="15"></i>
+                    ${isSaved ? `已收進清單` : `加入尋味清單`}
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join(``);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderPlanner() {
+      const container = document.getElementById(`planner-content`);
+      const kpiSaved = document.getElementById(`kpi-saved-count`);
+      const exportBtn = document.getElementById(`export-trail-btn`);
+      const clearBtn = document.getElementById(`clear-trail-btn`);
+      if (!container) return;
+
+      const savedVenues = appState.savedIds
+        .map((id) => VENUES.find((v) => v.id === id))
+        .filter(Boolean);
+
+      if (kpiSaved) kpiSaved.textContent = String(savedVenues.length);
+      if (exportBtn) exportBtn.disabled = savedVenues.length === 0;
+      if (clearBtn) clearBtn.disabled = savedVenues.length === 0;
+
+      if (savedVenues.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state-box">
+            <strong>尚未加入任何彬烏倫美食站點</strong>
+            <p style="margin:0; color: var(--on-surface-variant);">在上方點擊任一店家的「加入尋味清單」，或直接點選右上角的「快速套用推薦路線」開始規劃您的山城食旅。</p>
+          </div>
+        `;
+        return;
+      }
+
+      const doneCount = savedVenues.filter((v) => appState.visitedIds.includes(v.id)).length;
+      const rowsHtml = savedVenues.map((v, idx) => {
+        const checked = appState.visitedIds.includes(v.id);
+        const noteVal = (appState.notes[v.id] || ``).replace(/"/g, `&quot;`);
+        return `
+          <tr>
+            <td style="text-align:center;">
+              <input type="checkbox" class="planner-checkbox" aria-label="標記 ${v.name} 為已品嚐" ${checked ? `checked` : ``} onchange="toggleVisited('${v.id}')">
+            </td>
+            <td>
+              <div style="font-weight:700; color: var(--on-surface);">${idx + 1}. ${v.name}</div>
+              <div style="font-size:0.8125rem; color: var(--on-surface-variant);">${v.location}</div>
+            </td>
+            <td><span class="badge-emerald">${v.zoneLabel}</span></td>
+            <td style="font-size:0.875rem;">${v.dishes.slice(0, 2).map((d) => d.name).join(`、`) }</td>
+            <td>
+              <input type="text" class="planner-note-input" aria-label="${v.name} 的個人備忘" placeholder="記錄想點菜色或預約時段…" value="${noteVal}" oninput="updateVenueNote('${v.id}', this.value)">
+            </td>
+            <td>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSaveVenue('${v.id}')" aria-label="從清單移除 ${v.name}">移除</button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      container.innerHTML = `
+        <div style="font-size:0.875rem; font-weight:700; color:var(--tertiary);">
+          已完成品嚐進度：${doneCount} / ${savedVenues.length} 站
+        </div>
+        <div class="planner-table-wrap">
+          <table class="planner-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width:68px; text-align:center;">已品嚐</th>
+                <th scope="col">店家與地點</th>
+                <th scope="col">所屬區域</th>
+                <th scope="col">招牌必點</th>
+                <th scope="col">行前筆記</th>
+                <th scope="col" style="width:88px;">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function setPlannerStatus(msg) {
+      const el = document.getElementById(`planner-status-msg`);
+      if (el) el.textContent = msg;
+    }
+
+    /* Hoisted event handlers */
+    function selectZone(zoneId) {
+      appState.activeZone = zoneId;
+      updateZoneUI();
+      renderVenues();
+      persistState();
+    }
+
+    function handleMapKey(event, zoneId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectZone(zoneId);
+      }
+    }
+
+    function setTimeFilter(timeSlot) {
+      appState.activeTime = timeSlot;
+      document.querySelectorAll(`#time-slot-pills .btn`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.time === timeSlot);
+      });
+      renderVenues();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderVenues();
+    }
+
+    function setThemeFilter(val) {
+      appState.activeTheme = val;
+      renderVenues();
+      persistState();
+    }
+
+    function setSortMode(val) {
+      appState.sortMode = val;
+      renderVenues();
+    }
+
+    function toggleQuickFilter(key) {
+      appState[key] = !appState[key];
+      const vegBtn = document.getElementById(`toggle-veg-btn`);
+      const scenicBtn = document.getElementById(`toggle-scenic-btn`);
+      if (vegBtn) vegBtn.classList.toggle(`is-active`, appState.vegOnly);
+      if (scenicBtn) scenicBtn.classList.toggle(`is-active`, appState.scenicOnly);
+      renderVenues();
+    }
+
+    function resetAllFilters() {
+      appState.activeZone = `all`;
+      appState.activeTheme = `all`;
+      appState.activeTime = `all`;
+      appState.searchQuery = ``;
+      appState.sortMode = `zone`;
+      appState.vegOnly = false;
+      appState.scenicOnly = false;
+
+      const searchEl = document.getElementById(`search-input`);
+      const themeEl = document.getElementById(`theme-select`);
+      const sortEl = document.getElementById(`sort-select`);
+      const vegBtn = document.getElementById(`toggle-veg-btn`);
+      const scenicBtn = document.getElementById(`toggle-scenic-btn`);
+      if (searchEl) searchEl.value = ``;
+      if (themeEl) themeEl.value = `all`;
+      if (sortEl) sortEl.value = `zone`;
+      if (vegBtn) vegBtn.classList.remove(`is-active`);
+      if (scenicBtn) scenicBtn.classList.remove(`is-active`);
+
+      document.querySelectorAll(`#time-slot-pills .btn`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.time === `all`);
+      });
+
+      updateZoneUI();
+      renderVenues();
+      persistState();
+    }
+
+    function toggleVenueDetail(id) {
+      const idx = appState.expandedIds.indexOf(id);
+      if (idx === -1) {
+        appState.expandedIds.push(id);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      renderVenues();
+    }
+
+    function toggleSaveVenue(id) {
+      const idx = appState.savedIds.indexOf(id);
+      if (idx === -1) {
+        appState.savedIds.push(id);
+        setPlannerStatus(`已加入尋味清單`);
+      } else {
+        appState.savedIds.splice(idx, 1);
+        appState.visitedIds = appState.visitedIds.filter((vid) => vid !== id);
+        setPlannerStatus(`已從清單移除`);
+      }
+      renderVenues();
+      renderPlanner();
+      persistState();
+    }
+
+    function toggleVisited(id) {
+      const idx = appState.visitedIds.indexOf(id);
+      if (idx === -1) {
+        appState.visitedIds.push(id);
+      } else {
+        appState.visitedIds.splice(idx, 1);
+      }
+      renderPlanner();
+      persistState();
+    }
+
+    function updateVenueNote(id, text) {
+      appState.notes[id] = text;
+      persistState();
+    }
+
+    function applyPresetTrail(presetKey) {
+      const preset = PRESET_TRAILS[presetKey];
+      if (!preset) return;
+      appState.savedIds = [...preset.ids];
+      appState.visitedIds = [];
+      setPlannerStatus(`已套用「${preset.label}」（共 ${preset.ids.length} 站）`);
+      renderVenues();
+      renderPlanner();
+      persistState();
+    }
+
+    function clearTrailHandler(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        setPlannerStatus(`請再次點擊「清空清單」以確認移除所有站點`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空清單`;
+      appState.savedIds = [];
+      appState.visitedIds = [];
+      appState.notes = {};
+      setPlannerStatus(`已清空尋味清單`);
+      renderVenues();
+      renderPlanner();
+      persistState();
+    }
+
+    function exportTrailTxt() {
+      const savedVenues = appState.savedIds
+        .map((id) => VENUES.find((v) => v.id === id))
+        .filter(Boolean);
+      if (savedVenues.length === 0) return;
+
+      const lines = [
+        `=== 我的彬烏倫 Pyin Oo Lwin 美食尋味清單 ===`,
+        `共收錄 ${savedVenues.length} 處站點`,
+        ``
+      ];
+      savedVenues.forEach((v, i) => {
+        const done = appState.visitedIds.includes(v.id) ? `[已品嚐]` : `[待造訪]`;
+        const note = appState.notes[v.id] ? ` | 個人備忘：${appState.notes[v.id]}` : ``;
+        lines.push(`${i + 1}. ${done} ${v.name}（${v.zoneLabel}）`);
+        lines.push(`   地點：${v.location} ｜ 建議時段：${v.bestTime}`);
+        lines.push(`   必點：${v.dishes.map((d) => d.name).join(`、`)}${note}`);
+        lines.push(``);
+      });
+      lines.push(`貼心提醒：鎮上小店多僅收現金（緬元 MMK），請備妥 1,000–5,000 緬元小鈔。`);
+      const textContent = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `pyin-oo-lwin-food-trail.txt`
+        });
+        setPlannerStatus(`已匯出 pyin-oo-lwin-food-trail.txt`);
+      } else {
+        setPlannerStatus(`隨行清單已整理完畢（請於 Notebook 環境下載檔案）`);
+      }
+    }
+
+    function scrollToPlanner() {
+      const el = document.getElementById(`food-trail-planner`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeZone: appState.activeZone,
+            activeTheme: appState.activeTheme,
+            savedIds: appState.savedIds,
+            visitedIds: appState.visitedIds,
+            notes: appState.notes
+          });
+        } catch (err) {
+          /* Graceful no-op */
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeZone && ZONES[saved.activeZone]) appState.activeZone = saved.activeZone;
+            if (saved.activeTheme) {
+              appState.activeTheme = saved.activeTheme;
+              const themeEl = document.getElementById(`theme-select`);
+              if (themeEl) themeEl.value = saved.activeTheme;
+            }
+            if (Array.isArray(saved.savedIds)) appState.savedIds = saved.savedIds;
+            if (Array.isArray(saved.visitedIds)) appState.visitedIds = saved.visitedIds;
+            if (saved.notes && typeof saved.notes === `object`) appState.notes = saved.notes;
+          }
+        } catch (err) {
+          /* Use defaults */
+        }
+      }
+
+      updateZoneUI();
+      renderVenues();
+      renderPlanner();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
